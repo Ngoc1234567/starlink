@@ -4,6 +4,7 @@ const navigation = document.querySelector('.site-navigation');
 const mobileToggle = document.querySelector('.mobile-toggle');
 const search = document.querySelector('.header-search');
 const submenuButtons = [];
+const hoverMenu = window.matchMedia('(min-width: 961px) and (hover: hover)');
 
 function setMobile(open) {
     navigation?.classList.toggle('is-open', open);
@@ -38,6 +39,22 @@ navigation?.querySelectorAll('.menu-item-has-children').forEach((item, index) =>
     button.addEventListener('click', () => {
         const open = button.getAttribute('aria-expanded') !== 'true';
         submenuButtons.forEach(other => setSubmenu(other, other === button && open));
+    });
+    item.addEventListener('pointerenter', event => {
+        if (hoverMenu.matches && event.pointerType === 'mouse') {
+            submenuButtons.forEach(other => setSubmenu(other, other === button));
+        }
+    });
+    item.addEventListener('pointerleave', event => {
+        if (hoverMenu.matches && event.pointerType === 'mouse' && !item.contains(document.activeElement)) {
+            setSubmenu(button, false);
+        }
+    });
+    link.addEventListener('keydown', event => {
+        if (event.key !== 'ArrowDown' || !hoverMenu.matches) return;
+        event.preventDefault();
+        submenuButtons.forEach(other => setSubmenu(other, other === button));
+        submenu.querySelector('a')?.focus();
     });
 });
 

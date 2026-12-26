@@ -24,6 +24,22 @@ function dvsl_current_plan($id, $provider = 0) {
     return ['id' => (int) $id, 'name' => get_the_title($id), 'provider' => reset($terms)];
 }
 
+function dvsl_form_area_id() {
+    if (is_singular('dvsl_area')) return (int) get_queried_object_id();
+    $plan = is_singular('dvsl_plan') ? dvsl_current_plan(get_queried_object_id()) : null;
+    return dvsl_request_area($plan ? $plan['provider']->slug : '');
+}
+
+add_filter('wpcf7_form_tag', function ($tag, $rendering) {
+    if (!$rendering || $tag['name'] !== 'region' || !dvsl_form_kind(WPCF7_ContactForm::get_current())) return $tag;
+    $id = dvsl_form_area_id();
+    if ($id && dvsl_area_provider($id) && get_post_ancestors($id)) {
+        $tag['options'] = array_diff($tag['options'], ['placeholder']);
+        $tag['values'] = [get_post_meta($id, 'display_name', true) ?: get_the_title($id)];
+    }
+    return $tag;
+}, 10, 2);
+
 add_filter('wpcf7_form_hidden_fields', function ($fields) {
     $form = WPCF7_ContactForm::get_current();
     $kind = dvsl_form_kind($form);
@@ -31,6 +47,8 @@ add_filter('wpcf7_form_hidden_fields', function ($fields) {
         return $fields;
     }
     $fields['dvsl-context'] = (string) absint(get_queried_object_id());
+    $area_id = dvsl_form_area_id();
+    if ($area_id) $fields['dvsl-area'] = (string) $area_id;
     if ($kind === 'plan') {
         $id = $GLOBALS['dvsl_form_plan_id'] ?? 0;
         $plan = dvsl_current_plan($id);
@@ -54,6 +72,9 @@ add_filter('wpcf7_posted_data', function ($data) {
     $context = isset($data['dvsl-context']) && is_scalar($data['dvsl-context']) ? absint($data['dvsl-context']) : 0;
     $url = $context && get_post_status($context) === 'publish' ? get_permalink($context) : home_url('/');
     $data['source'] = strtok((string) $url, '?') ?: home_url('/');
+    $area_id = isset($data['dvsl-area']) && is_scalar($data['dvsl-area']) ? absint($data['dvsl-area']) : 0;
+    $area_provider = $area_id ? dvsl_area_provider($area_id) : '';
+    $data['dvsl-area'] = '';
     if ($kind === 'plan') {
         $id = isset($data['dvsl-selected-plan']) && is_scalar($data['dvsl-selected-plan']) ? absint($data['dvsl-selected-plan']) : 0;
         $provider = isset($data['dvsl-selected-provider']) && is_scalar($data['dvsl-selected-provider']) ? absint($data['dvsl-selected-provider']) : 0;
@@ -61,9 +82,25 @@ add_filter('wpcf7_posted_data', function ($data) {
         $data['plan-id'] = $plan ? (string) $plan['id'] : '';
         $data['plan-name'] = $plan ? $plan['name'] : '';
         $data['provider'] = $plan ? $plan['provider']->name : '';
+        if (!$plan || $plan['provider']->slug !== $area_provider) $area_provider = '';
     }
+    if ($area_provider) $data['dvsl-area'] = (string) $area_id;
     return $data;
 });
+
+add_filter('wpcf7_mail_components', function ($components, $form) {
+    if (!dvsl_form_kind($form) || !($submission = WPCF7_Submission::get_instance())) return $components;
+    $id = absint($submission->get_posted_data('dvsl-area'));
+    $slug = $id ? dvsl_area_provider($id) : '';
+    if ($slug) {
+        $term = get_term_by('slug', $slug, 'dvsl_provider');
+        $label = get_post_meta($id, 'display_name', true) ?: get_the_title($id);
+        $components['body'] .= "\n\nĐịa bàn đã chọn: " . wp_strip_all_tags($label)
+            . "\nNhà mạng của địa bàn: " . wp_strip_all_tags($term ? $term->name : $slug)
+            . "\nTrang khu vực: " . esc_url_raw(get_permalink($id));
+    }
+    return $components;
+}, 10, 2);
 
 add_filter('wpcf7_validate', function ($result, $tags) {
     $kind = dvsl_form_kind(WPCF7_ContactForm::get_current());

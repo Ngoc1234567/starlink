@@ -30,16 +30,25 @@ if ($hotline || $zalo_url) : ?>
                 if (!$page || $page->post_status !== 'publish') continue; ?>
                 <a href="<?php echo esc_url(get_permalink($page)); ?>"><?php echo esc_html($label); ?></a>
             <?php endforeach; ?>
+            <?php if (dvsl_area_root_link('vnpt')) : ?><a href="<?php echo esc_url(dvsl_area_root_link('vnpt')); ?>">Khu vực VNPT</a><?php endif; ?>
+            <?php if (get_post_type_archive_link('dvsl_plan')) : ?><a href="<?php echo esc_url(get_post_type_archive_link('dvsl_plan')); ?>">Kho gói cước</a><?php endif; ?>
             <a <?php dvsl_consult_link_attrs(dvsl_page_link('lien-he')); ?>>Liên hệ tư vấn</a>
         </div>
         <div><h2>Kiến thức</h2>
             <?php foreach (dvsl_site_categories() as $slug) :
                 $term = get_category_by_slug($slug);
                 if (!$term) continue; ?>
-                <a href="<?php echo esc_url(add_query_arg('chuyen-muc', $slug, dvsl_page_link('kien-thuc', get_category_link($term)))); ?>"><?php echo esc_html($term->name); ?></a>
+                <a href="<?php echo esc_url(get_category_link($term)); ?>"><?php echo esc_html($term->name); ?></a>
             <?php endforeach; ?>
         </div>
-        <div><h2>Hỗ trợ</h2><?php dvsl_contact_channels(true); ?></div>
+        <div><h2>Hỗ trợ</h2><?php dvsl_contact_channels(true); ?>
+            <?php foreach ([
+                'gioi-thieu' => 'Giới thiệu', 'huong-dan-dang-ky' => 'Hướng dẫn đăng ký', 'chinh-sach-bao-mat' => 'Bảo mật',
+                'chinh-sach-thanh-toan' => 'Thanh toán', 'dieu-khoan-su-dung' => 'Điều khoản sử dụng', 'lien-he' => 'Liên hệ',
+            ] as $slug => $label) : $page = dvsl_page($slug); ?>
+                <?php if ($page && $page->post_status === 'publish') : ?><a href="<?php echo esc_url(get_permalink($page)); ?>"><?php echo esc_html($label); ?></a><?php endif; ?>
+            <?php endforeach; ?>
+        </div>
     </div>
     <div class="wrap footer-bottom">
         <span>© <?php echo esc_html(wp_date('Y') . ' ' . dvsl_brand()); ?></span>

@@ -1,5 +1,6 @@
 .local/
 .env
+/dist/*.zip
 wp-content/uploads/
 wp-content/plugins/*
 !wp-content/plugins/dichvustarlink-core/

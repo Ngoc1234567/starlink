@@ -35,6 +35,7 @@ $descriptions = [
 ];
 $promotion = dvsl_meta('promotion', $page_id);
 ?>
+<?php if ($featured_ids || $groups) : ?>
 <div class="provider-catalog" id="tat-ca-goi">
     <?php if ($featured_ids) : ?>
         <section class="wrap section provider-featured"<?php if ($basic_in_featured) echo ' id="nhom-internet"'; ?>>
@@ -57,9 +58,10 @@ $promotion = dvsl_meta('promotion', $page_id);
                 $group_slug = $group['term']->slug ?? 'khac';
                 $group_name = $group['term']->name ?? 'Gói khác';
                 [$icon, $description] = $descriptions[$group_slug] ?? ['wifi', 'Xem thông tin và thiết bị của từng gói.'];
-                $single = count($group['plans']) === 1;
+                $count = count($group['plans']);
+                $layout = [1 => ' provider-group-single', 2 => ' provider-group-two'][$count] ?? '';
                 ?>
-                <section class="provider-group<?php if ($single) echo ' provider-group-single'; ?>" id="<?php echo esc_attr('nhom-' . $group_slug); ?>">
+                <section class="provider-group<?php echo esc_attr($layout); ?>" id="<?php echo esc_attr('nhom-' . $group_slug); ?>">
                     <div class="wrap provider-group-content">
                         <div class="provider-group-heading">
                             <span class="icon-tile"><?php echo dvsl_icon($icon); ?></span>
@@ -74,10 +76,9 @@ $promotion = dvsl_meta('promotion', $page_id);
                 </section>
             <?php endforeach; ?>
         </div>
-    <?php elseif (!$featured_ids) : ?>
-        <section class="wrap section"><p class="empty-state">Hiện chưa có gói <?php echo esc_html($provider_name); ?> đang mở tư vấn.</p></section>
     <?php endif; ?>
 </div>
+<?php endif; ?>
 
 <section class="wrap section provider-signup" id="tu-van">
     <div class="provider-promotion">
@@ -103,6 +104,9 @@ $promotion = dvsl_meta('promotion', $page_id);
         <span class="icon-tile"><?php echo dvsl_icon('pin'); ?></span>
         <h2>Khu vực hỗ trợ lắp đặt <?php echo esc_html($provider_name); ?></h2>
         <?php dvsl_coverage(dvsl_meta('coverage', $page_id)); ?>
+        <?php $area_index = dvsl_area_root_link($provider_slug); if ($area_index) : ?>
+            <a class="text-link" href="<?php echo esc_url($area_index); ?>">Xem danh sách khu vực <?php echo dvsl_icon('arrow'); ?></a>
+        <?php endif; ?>
     </div>
     <a class="button button-outline" <?php dvsl_consult_link_attrs('#tu-van', true); ?>>Hỏi về khu vực lắp đặt <?php echo dvsl_icon('arrow'); ?></a>
 </section>

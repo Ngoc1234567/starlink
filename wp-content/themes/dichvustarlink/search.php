@@ -6,12 +6,14 @@
         <?php while (have_posts()) : the_post();
             if (get_post_type() === 'dvsl_plan') {
                 get_template_part('template-parts/plan-card', null, ['heading' => true]);
+            } elseif (get_post_type() === 'dvsl_area') {
+                echo '<article class="surface form-card"><span class="category-label">Khu vực</span><h3><a href="' . esc_url(get_permalink()) . '">' . esc_html(get_the_title()) . '</a></h3><p>' . esc_html(get_the_excerpt()) . '</p></article>';
             } else {
                 get_template_part('template-parts/post-card');
             }
         endwhile; ?>
     </div>
     <?php the_posts_pagination(['prev_text' => '‹ Trước', 'next_text' => 'Sau ›']); ?>
-    <?php else : ?><p class="empty-state">Không tìm thấy bài viết hoặc gói cước. Hãy thử từ khóa khác.</p><?php endif; ?>
+    <?php else : ?><p class="empty-state">Không tìm thấy bài viết, gói cước hoặc khu vực phù hợp. Hãy thử từ khóa khác.</p><?php endif; ?>
 </section>
 <?php get_footer(); ?>

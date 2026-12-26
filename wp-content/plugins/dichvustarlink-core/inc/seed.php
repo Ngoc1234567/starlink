@@ -61,7 +61,7 @@ function dvsl_seed_image($key, $alt, $path) {
         WP_CLI::warning("Không thể chuẩn bị ảnh: $key");
         return 0;
     }
-    $id = media_handle_sideload(['name' => $slug . '.jpg', 'tmp_name' => $temporary], 0, $alt, [
+    $id = media_handle_sideload(['name' => $slug . '.' . pathinfo($path, PATHINFO_EXTENSION), 'tmp_name' => $temporary], 0, $alt, [
         'post_name' => $slug, 'meta_input' => ['_dvsl_seed_asset' => $key],
     ]);
     if (is_wp_error($id)) {

@@ -20,6 +20,25 @@ add_action('acf/init', function () {
             'featured_plans' => ['Gói nổi bật cùng nhà mạng', 'relationship', ['post_type' => ['dvsl_plan'], 'max' => 2]],
             'promotion' => ['Thông tin ưu đãi đã xác minh', 'textarea'],
             'coverage' => ['Khu vực hỗ trợ', 'textarea', ['instructions' => 'Mỗi dòng một khu vực. Thêm | URL nếu có trang thông tin.']],
+            'hero_title' => ['Tiêu đề banner', 'text'],
+        ]],
+        'service_page' => ['Trang dịch vụ', 'page_template', 'page-service.php', [
+            'intro' => ['Nhu cầu sử dụng', 'textarea'], 'hero_image' => ['Hình dịch vụ', 'image'],
+            'provider_term' => ['Nhà mạng', 'taxonomy', ['taxonomy' => 'dvsl_provider', 'field_type' => 'select']],
+            'service_type' => ['Nhóm gói liên quan', 'taxonomy', ['taxonomy' => 'dvsl_plan_type', 'field_type' => 'select']],
+        ]],
+        'promo_page' => ['Thông tin khuyến mãi', 'page_template', 'page-promotion.php', [
+            'intro' => ['Mô tả', 'textarea'],
+            'valid_until' => ['Hiệu lực đến', 'date_picker', ['return_format' => 'Ymd']],
+            'related_plans' => ['Gói tham gia', 'relationship', ['post_type' => ['dvsl_plan']]],
+        ]],
+        'area' => ['Thông tin khu vực', 'post_type', 'dvsl_area', [
+            'intro' => ['Tư vấn theo địa bàn', 'textarea'],
+            'display_name' => ['Tên hiển thị', 'text'],
+            'related_plans' => ['Gợi ý gói cước', 'relationship', ['post_type' => ['dvsl_plan']]],
+        ]],
+        'category' => ['Bài nổi bật theo chuyên mục', 'taxonomy', 'category', [
+            'featured_posts' => ['Bài nổi bật', 'relationship', ['post_type' => ['post'], 'max' => 4]],
         ]],
         'plan' => ['Chi tiết gói cước', 'post_type', 'dvsl_plan', [
             'monthly_price' => ['Giá tháng (VNĐ)', 'number', ['instructions' => 'Để trống để hiển thị Liên hệ.']],

@@ -5,6 +5,7 @@ function dvsl_register_content() {
     register_post_type('dvsl_plan', [
         'labels' => ['name' => 'Gói cước', 'singular_name' => 'Gói cước', 'add_new_item' => 'Thêm gói cước'],
         'public' => true, 'show_in_rest' => true, 'menu_icon' => 'dashicons-networking',
+        'has_archive' => 'goi-cuoc',
         'rewrite' => ['slug' => 'goi-cuoc', 'with_front' => false],
         'supports' => ['title', 'editor', 'thumbnail', 'excerpt', 'page-attributes'],
     ]);
@@ -13,10 +14,17 @@ function dvsl_register_content() {
         'public' => false, 'show_ui' => true, 'show_in_rest' => true, 'menu_icon' => 'dashicons-lightbulb',
         'supports' => ['title', 'editor', 'thumbnail', 'excerpt', 'page-attributes'],
     ]);
-    foreach (['dvsl_provider' => 'Nhà mạng', 'dvsl_plan_type' => 'Nhóm gói'] as $key => $label) {
+    register_post_type('dvsl_area', [
+        'labels' => ['name' => 'Khu vực', 'singular_name' => 'Khu vực'],
+        'public' => true, 'hierarchical' => true, 'show_in_rest' => true, 'menu_icon' => 'dashicons-location-alt',
+        'rewrite' => ['slug' => 'lap-mang', 'with_front' => false],
+        'supports' => ['title', 'editor', 'thumbnail', 'excerpt', 'page-attributes'],
+    ]);
+    foreach (['dvsl_provider' => ['Nhà mạng', 'danh-muc-goi-cuoc'], 'dvsl_plan_type' => ['Nhóm gói', 'loai-goi']] as $key => [$label, $slug]) {
         register_taxonomy($key, ['dvsl_plan'], [
-            'label' => $label, 'hierarchical' => true, 'public' => false, 'show_ui' => true,
+            'label' => $label, 'hierarchical' => true, 'public' => true, 'show_ui' => true,
             'show_in_rest' => true, 'show_admin_column' => true,
+            'rewrite' => ['slug' => $slug, 'with_front' => false],
         ]);
     }
 }
@@ -37,10 +45,19 @@ add_action('pre_get_posts', function (WP_Query $query) {
         return;
     }
     if ($query->is_search()) {
-        $query->set('post_type', ['post', 'dvsl_plan']);
+        $query->set('post_type', ['post', 'dvsl_plan', 'dvsl_area']);
         // Ordinary posts do not have plan metadata.
         $query->set('dvsl_search_open_plans', true);
-    } elseif ($query->is_singular('dvsl_plan') || $query->get('post_type') === 'dvsl_plan') {
+    } elseif ($query->is_singular() && $query->get('post_type') === 'dvsl_plan') {
+        $meta = $query->get('meta_query') ?: [];
+        $meta[] = ['relation' => 'OR', dvsl_active_clause(), ['key' => '_dvsl_route', 'compare' => 'EXISTS']];
+        $query->set('meta_query', $meta);
+    } elseif ($query->is_post_type_archive('dvsl_plan') || $query->is_tax(['dvsl_provider', 'dvsl_plan_type'])) {
+        dvsl_filter_catalog($query);
+    } elseif ($query->is_category(dvsl_knowledge_slugs())) {
+        $query->set('posts_per_page', 12);
+        $query->set('orderby', ['date' => 'DESC', 'ID' => 'DESC']);
+    } elseif ($query->get('post_type') === 'dvsl_plan') {
         $meta = $query->get('meta_query') ?: [];
         $meta[] = dvsl_active_clause();
         $query->set('meta_query', $meta);

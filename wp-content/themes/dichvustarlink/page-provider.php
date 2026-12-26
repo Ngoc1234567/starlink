@@ -24,7 +24,9 @@ while (have_posts()) : the_post();
                 $groups[0]['plans'][] = $plan;
                 continue;
             }
+            $main_type = (int) dvsl_meta('_dvsl_main_type', $plan->ID);
             foreach ($terms as $group_term) {
+                if ($main_type && $main_type !== $group_term->term_id && has_term($main_type, 'dvsl_plan_type', $plan)) continue;
                 $groups[$group_term->term_id]['term'] = $group_term;
                 $groups[$group_term->term_id]['plans'][] = $plan;
             }
@@ -36,11 +38,11 @@ while (have_posts()) : the_post();
         <div class="wrap hero-grid">
             <div class="hero-copy">
                 <div class="eyebrow"><span></span> INTERNET CÁP QUANG</div>
-                <h1><?php the_title(); ?></h1>
+                <h1><?php echo esc_html(dvsl_meta('hero_title', $page_id) ?: get_the_title()); ?></h1>
                 <p><?php echo esc_html(dvsl_meta('intro', $page_id) ?: 'Xem gói cước đang mở và gửi yêu cầu tư vấn theo khu vực lắp đặt.'); ?></p>
                 <div class="hero-actions">
                     <a class="button button-primary" <?php dvsl_consult_link_attrs('#tu-van', true); ?>>Nhận tư vấn <?php echo dvsl_icon('arrow'); ?></a>
-                    <a class="button button-outline" href="#tat-ca-goi">Xem gói cước</a>
+                    <?php if ($plans) : ?><a class="button button-outline" href="#tat-ca-goi">Xem gói cước</a><?php endif; ?>
                 </div>
             </div>
             <div class="hero-visual"><?php echo dvsl_image((int) dvsl_meta('hero_image', $page_id), $slug === 'fpt' ? 'fpt' : 'viettel', 'Thiết bị minh họa ' . get_the_title(), true); ?></div>

@@ -1,6 +1,7 @@
 <?php
 defined('ABSPATH') || exit;
 require __DIR__ . '/inc/view.php';
+require __DIR__ . '/inc/subpages.php';
 
 add_action('after_setup_theme', function () {
     add_theme_support('title-tag');

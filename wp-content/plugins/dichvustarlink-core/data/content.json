@@ -1,0 +1,991 @@
+{
+  "/lap-mang-viettel/": {
+    "title": "Internet Viettel",
+    "provider": "viettel",
+    "image": "viettel",
+    "intro": "Xem các lựa chọn cáp quang, truyền hình, camera và Mesh Wi-Fi cho gia đình hoặc văn phòng."
+  },
+  "/lap-mang-fpt/": {
+    "title": "Internet FPT",
+    "provider": "fpt",
+    "image": "fpt",
+    "intro": "Tìm hiểu gói cáp quang cho học tập, truyền hình, làm việc và chơi game."
+  },
+  "/lap-mang-vnpt/": {
+    "title": "Internet VNPT",
+    "provider": "vnpt",
+    "image": "apartment",
+    "intro": "Gửi địa chỉ dự kiến để được tư vấn về khả năng lắp Internet VNPT."
+  },
+  "/lap-mang-viettel/internet-viettel-gia-dinh/": {
+    "title": "Internet Viettel cho gia đình",
+    "planType": "internet",
+    "image": "apartment",
+    "intro": "Cân đối số thiết bị sử dụng đồng thời và vị trí đặt router trong căn hộ.",
+    "scenario": "Nếu phòng làm việc cách router hai lớp tường, hãy thử kết nối ở đúng bàn làm việc trước khi chọn gói.",
+    "equipment": "Cân nhắc router chính kèm cổng mạng dây cho TV hoặc máy tính cố định.",
+    "question": "Khi nào cần tăng tốc độ gói?",
+    "answer": "Nếu mạng dây vẫn chậm khi nhiều người dùng cùng lúc, hãy đối chiếu nhu cầu với tốc độ của gói.",
+    "provider": "viettel"
+  },
+  "/lap-mang-viettel/mesh-wifi-viettel/": {
+    "title": "Mesh Wi-Fi Viettel",
+    "planType": "mesh",
+    "image": "mesh",
+    "intro": "Mở rộng vùng kết nối khi các phòng xa router chính hoặc bị ngăn bởi tường.",
+    "scenario": "Đặt nút phụ ở nơi còn bắt được tín hiệu tốt, rồi kiểm tra khả năng chuyển giữa hai điểm phát.",
+    "equipment": "Nếu đã có sẵn đường dây mạng giữa các phòng, hỏi về kết nối dây cho từng nút Mesh.",
+    "question": "Có nên đặt nút ở điểm mất sóng?",
+    "answer": "Nên đặt nút ở vị trí còn nhận tín hiệu đủ tốt để chuyển tiếp.",
+    "provider": "viettel"
+  },
+  "/lap-mang-viettel/internet-viettel-doanh-nghiep/": {
+    "title": "Internet Viettel doanh nghiệp",
+    "planType": "doanh-nghiep",
+    "image": "office",
+    "intro": "Lập phương án theo thiết bị vận hành, kết nối máy bán hàng và nhu cầu của khách.",
+    "scenario": "Đếm số máy gọi video cùng lúc và đánh dấu các máy cần kết nối dây ổn định.",
+    "equipment": "Hỏi số cổng LAN, vị trí tủ mạng và phương án tách Wi-Fi khách.",
+    "question": "Nên kiểm tra điều gì trước khi đổi mạng?",
+    "answer": "Ghi nhận các hệ thống có yêu cầu riêng về IP và chọn thời điểm thay đổi ít ảnh hưởng vận hành.",
+    "provider": "viettel"
+  },
+  "/lap-mang-viettel/internet-camera-viettel/": {
+    "title": "Internet Viettel kèm camera",
+    "planType": "camera",
+    "image": "camera",
+    "intro": "Tính đến đường truyền tải lên, nguồn điện và chỗ lưu video khi chọn bộ thiết bị.",
+    "scenario": "Đo thử kết nối tại góc dự kiến gắn camera rồi kiểm tra ổ điện và vùng nhìn.",
+    "equipment": "Xác minh cách lưu trữ video và quyền truy cập của người trong nhà.",
+    "question": "Camera có cần kết nối liên tục không?",
+    "answer": "Điều đó tùy cách lưu trữ và nhu cầu xem từ xa. Hãy kiểm tra tài liệu thiết bị cụ thể.",
+    "provider": "viettel"
+  },
+  "/lap-mang-viettel/internet-truyen-hinh-viettel/": {
+    "title": "Internet Viettel kèm truyền hình",
+    "planType": "truyen-hinh",
+    "image": "tv",
+    "intro": "Chọn dịch vụ truyền hình dựa trên loại TV, cách xem và nội dung gia đình hay sử dụng.",
+    "scenario": "Kiểm tra TV hỗ trợ ứng dụng hay cần đầu thu. Ưu tiên đi dây mạng nếu vị trí đặt TV gần router.",
+    "equipment": "Đối chiếu điều khiển, cổng TV và thiết bị được bàn giao.",
+    "question": "Truyền hình có cần đầu thu?",
+    "answer": "Thiết bị phụ thuộc lựa chọn dịch vụ và khả năng của TV hiện tại.",
+    "provider": "viettel"
+  },
+  "/lap-mang-viettel/internet-viettel-nha-nhieu-tang/": {
+    "title": "Internet Viettel cho nhà nhiều tầng",
+    "planType": "nha-cao-tang",
+    "image": "floors",
+    "intro": "Bố trí điểm phát theo tầng để giảm vùng sóng yếu ở phòng xa.",
+    "scenario": "Vẽ mặt bằng từng tầng, đánh dấu cầu thang và đường dây có sẵn. Thử đặt router ở tầng hay sử dụng nhất.",
+    "equipment": "Nối dây tới nút phụ ở tầng xa nếu đường truyền qua sàn bê tông không ổn định.",
+    "question": "Mỗi tầng có cần một nút riêng?",
+    "answer": "Đo tại vị trí sử dụng thực tế. Số nút phụ thuộc vật cản, mặt bằng và cách đi dây.",
+    "provider": "viettel"
+  },
+  "/dieu-khoan-su-dung/": {
+    "title": "Điều khoản sử dụng",
+    "intro": "Bản mẫu điều khoản cho website tư vấn Internet.",
+    "sections": [
+      [
+        "Phạm vi thông tin",
+        "Website cung cấp thông tin tham khảo. Giá, thiết bị và khả năng lắp đặt phải được xác nhận theo địa chỉ."
+      ],
+      [
+        "Gửi yêu cầu",
+        "Chỉ gửi thông tin bạn có quyền cung cấp. Việc gửi form giúp đội hỗ trợ liên hệ để trao đổi về nhu cầu."
+      ],
+      [
+        "Rà soát trước khi công bố",
+        "Chủ website cần bổ sung đơn vị vận hành, thông tin liên hệ và ngày hiệu lực."
+      ]
+    ]
+  },
+  "/chinh-sach-thanh-toan/": {
+    "title": "Chính sách thanh toán",
+    "intro": "Bản mẫu quy trình xác nhận chi phí dịch vụ Internet.",
+    "sections": [
+      [
+        "Xác nhận báo giá",
+        "Đối chiếu cước tháng, phí ban đầu, thiết bị và thời gian cam kết trên báo giá."
+      ],
+      [
+        "Kiểm tra bên nhận",
+        "Chỉ sử dụng phương thức thanh toán do bên cung cấp dịch vụ xác nhận. Giữ lại chứng từ và thông tin đối soát."
+      ],
+      [
+        "Xử lý thắc mắc",
+        "Liên hệ đơn vị xuất báo giá nếu số tiền hoặc nội dung thanh toán chưa khớp."
+      ]
+    ]
+  },
+  "/chinh-sach-bao-mat/": {
+    "title": "Chính sách bảo mật",
+    "intro": "Bản mẫu mô tả cách xử lý yêu cầu tư vấn.",
+    "sections": [
+      [
+        "Thông tin gửi qua biểu mẫu",
+        "Biểu mẫu tiếp nhận số điện thoại, khu vực và thông tin bổ sung mà bạn tự cung cấp."
+      ],
+      [
+        "Mục đích sử dụng",
+        "Dữ liệu hỗ trợ phản hồi yêu cầu và kiểm tra nhu cầu lắp đặt."
+      ],
+      [
+        "Thông tin cần hoàn thiện",
+        "Chủ website cần xác định thời hạn lưu, bên tiếp nhận và kênh thực hiện quyền liên quan đến dữ liệu."
+      ]
+    ]
+  },
+  "/huong-dan-dang-ky/": {
+    "title": "Hướng dẫn đăng ký Internet",
+    "intro": "Chuẩn bị thông tin trước khi gửi yêu cầu lắp đặt.",
+    "sections": [
+      [
+        "Xác định nhu cầu",
+        "Ghi lại số người dùng, thiết bị và không gian cần phủ Wi-Fi."
+      ],
+      [
+        "Gửi khu vực lắp đặt",
+        "Chọn nhà mạng, nhóm gói và vùng dự kiến. Thông tin chi tiết có thể cung cấp khi có người phản hồi."
+      ],
+      [
+        "Xác nhận trước khi lắp",
+        "Trao đổi về đường dây, thiết bị, phí và thời điểm có thể tiếp nhận kỹ thuật viên."
+      ]
+    ]
+  },
+  "/gioi-thieu/": {
+    "title": "Giới thiệu dichvustarlink",
+    "intro": "Tìm thông tin tham khảo về cáp quang và thiết bị Wi-Fi.",
+    "sections": [
+      [
+        "Tra cứu theo nhu cầu",
+        "Xem nhóm gói gia đình, truyền hình, camera, văn phòng hoặc nhà nhiều tầng."
+      ],
+      [
+        "Kiểm tra theo nơi lắp",
+        "Gửi địa bàn để có hướng trao đổi phù hợp. Phạm vi phục vụ phụ thuộc vào địa chỉ thực tế."
+      ]
+    ]
+  },
+  "/lien-he/": {
+    "title": "Liên hệ"
+  },
+  "/khuyen-mai-viettel/": {
+    "title": "Khuyến mãi Internet Viettel",
+    "intro": "Tra cứu điều kiện ưu đãi theo khu vực và gói đang quan tâm.",
+    "provider": "viettel",
+    "validUntil": "",
+    "sections": [
+      [
+        "Điều kiện cần đối chiếu",
+        "Hỏi rõ thời gian áp dụng, địa bàn, hình thức trả trước và thiết bị đi kèm."
+      ],
+      [
+        "Các gói tham khảo",
+        "Gói minh họa hỗ trợ so sánh bố cục và thông số. Chỉ nhận ưu đãi sau khi có xác nhận từ bên cung cấp."
+      ]
+    ]
+  },
+  "/goi-cuoc/f-game/": {
+    "title": "F Game",
+    "types": [
+      "gaming",
+      "toc-do-cao"
+    ],
+    "provider": "fpt",
+    "price": 245000,
+    "speed": 500,
+    "image": "gaming",
+    "tip": "Ưu tiên kiểm tra độ trễ vào giờ chơi thường xuyên."
+  },
+  "/goi-cuoc/giga-f1/": {
+    "title": "Giga F1",
+    "types": [
+      "internet",
+      "pho-bien"
+    ],
+    "provider": "fpt",
+    "price": 195000,
+    "speed": 200,
+    "image": "fpt",
+    "tip": "Tính số thiết bị trong gia đình sử dụng vào giờ cao điểm."
+  },
+  "/goi-cuoc/sky-f2/": {
+    "title": "Sky F2",
+    "types": [
+      "internet",
+      "pho-bien",
+      "noi-thanh"
+    ],
+    "provider": "fpt",
+    "price": 255000,
+    "speed": 450,
+    "image": "fpt",
+    "tip": "Đối chiếu vị trí router với phòng thường gọi video."
+  },
+  "/goi-cuoc/sky-f1/": {
+    "title": "Sky F1",
+    "types": [
+      "internet",
+      "pho-bien"
+    ],
+    "provider": "fpt",
+    "price": 225000,
+    "speed": 350,
+    "image": "fpt",
+    "tip": "Hỏi về cổng LAN nếu dùng TV kết nối dây."
+  },
+  "/goi-cuoc/sky/": {
+    "title": "Sky",
+    "types": [
+      "internet",
+      "pho-bien"
+    ],
+    "provider": "fpt",
+    "price": 230000,
+    "speed": 400,
+    "image": "fpt",
+    "tip": "Kiểm tra tốc độ tải lên nếu thường sao lưu tệp."
+  },
+  "/goi-cuoc/super300-biz/": {
+    "title": "Super300 Biz",
+    "types": [
+      "doanh-nghiep"
+    ],
+    "provider": "fpt",
+    "price": 325000,
+    "speed": 300,
+    "image": "office",
+    "tip": "Lập danh sách thiết bị cần hoạt động cả ngày."
+  },
+  "/goi-cuoc/super300-biz-plus/": {
+    "title": "Super300 Biz Plus",
+    "types": [
+      "doanh-nghiep",
+      "toc-do-cao"
+    ],
+    "provider": "fpt",
+    "price": 420000,
+    "speed": 400,
+    "image": "office",
+    "tip": "Tách nhu cầu Wi-Fi khách khỏi thiết bị vận hành."
+  },
+  "/goi-cuoc/speedx1-f1/": {
+    "title": "SpeedX1 F1",
+    "types": [
+      "gaming",
+      "toc-do-cao"
+    ],
+    "provider": "fpt",
+    "price": 265000,
+    "speed": 600,
+    "image": "gaming",
+    "tip": "Đo độ trễ ở máy có kết nối dây trước khi đánh giá Wi-Fi."
+  },
+  "/goi-cuoc/speedx1/": {
+    "title": "SpeedX1",
+    "types": [
+      "gaming",
+      "toc-do-cao"
+    ],
+    "provider": "fpt",
+    "price": 300000,
+    "speed": 800,
+    "image": "gaming",
+    "tip": "Kiểm tra giới hạn cổng mạng của máy tính."
+  },
+  "/goi-cuoc/combo-sky-v-vip/": {
+    "title": "Combo Sky V VIP",
+    "types": [
+      "truyen-hinh",
+      "combo"
+    ],
+    "provider": "fpt",
+    "price": 310000,
+    "speed": 400,
+    "image": "tv",
+    "tip": "Xem TV có cần đầu thu riêng và nội dung được chọn."
+  },
+  "/goi-cuoc/combo-meta-v-vip/": {
+    "title": "Combo Meta V VIP",
+    "types": [
+      "truyen-hinh",
+      "combo",
+      "toc-do-cao"
+    ],
+    "provider": "fpt",
+    "price": 390000,
+    "speed": 750,
+    "image": "combo",
+    "tip": "Tính nhu cầu xem ở nhiều màn hình cùng lúc."
+  },
+  "/goi-cuoc/giga/": {
+    "title": "Giga",
+    "types": [
+      "internet",
+      "pho-bien"
+    ],
+    "provider": "fpt",
+    "price": 180000,
+    "speed": 180,
+    "image": "fpt",
+    "tip": "Phù hợp để tham khảo khi so sánh nhu cầu cơ bản."
+  },
+  "/goi-cuoc/combo-giga-v-vip/": {
+    "title": "Combo Giga V VIP",
+    "types": [
+      "truyen-hinh",
+      "combo"
+    ],
+    "provider": "fpt",
+    "price": 260000,
+    "speed": 200,
+    "image": "tv",
+    "tip": "Xem lại dây HDMI và vị trí cấp nguồn đặt đầu thu."
+  },
+  "/goi-cuoc/meta/": {
+    "title": "Meta",
+    "types": [
+      "gaming",
+      "toc-do-cao"
+    ],
+    "provider": "fpt",
+    "price": 350000,
+    "speed": 700,
+    "image": "gaming",
+    "tip": "Tách tốc độ cáp quang và tốc độ Wi-Fi khi kiểm tra."
+  },
+  "/goi-cuoc/meshvt1-h/": {
+    "title": "MESHVT1-H",
+    "types": [
+      "mesh",
+      "nha-cao-tang"
+    ],
+    "provider": "viettel",
+    "price": 280000,
+    "speed": 380,
+    "image": "floors",
+    "tip": "Đặt nút phụ ở điểm trung gian giữa hai tầng."
+  },
+  "/goi-cuoc/netvt2-h/": {
+    "title": "NETVT2-H",
+    "types": [
+      "internet",
+      "noi-thanh"
+    ],
+    "provider": "viettel",
+    "price": 230000,
+    "speed": 350,
+    "image": "viettel",
+    "tip": "Ghi đúng vị trí căn hộ để thuận tiện kiểm tra đường dây."
+  },
+  "/goi-cuoc/meshvt1-cam1/": {
+    "title": "MESHVT1-CAM1",
+    "types": [
+      "camera",
+      "nha-cao-tang"
+    ],
+    "provider": "viettel",
+    "price": 295000,
+    "speed": 400,
+    "image": "combo",
+    "tip": "Kiểm tra kết nối tại góc dự kiến gắn camera."
+  },
+  "/goi-cuoc/gigavip1/": {
+    "title": "GIGAVIP1",
+    "types": [
+      "doanh-nghiep",
+      "toc-do-cao"
+    ],
+    "provider": "viettel",
+    "price": 460000,
+    "speed": 700,
+    "image": "office",
+    "tip": "Thống kê nhu cầu camera và thiết bị truy cập từ xa."
+  },
+  "/goi-cuoc/gigapro1/": {
+    "title": "GIGAPRO1",
+    "types": [
+      "doanh-nghiep"
+    ],
+    "provider": "viettel",
+    "price": 350000,
+    "speed": 400,
+    "image": "office",
+    "tip": "Xác nhận ổ điện cho bộ phát và thiết bị mạng chính."
+  },
+  "/goi-cuoc/meshvt2/": {
+    "title": "MESHVT2",
+    "types": [
+      "mesh",
+      "nha-cao-tang"
+    ],
+    "provider": "viettel",
+    "price": 310000,
+    "speed": 450,
+    "image": "mesh",
+    "tip": "Đo thử tín hiệu ở phòng cuối dãy trước khi bố trí nút."
+  },
+  "/goi-cuoc/meshvt1/": {
+    "title": "MESHVT1",
+    "types": [
+      "mesh",
+      "nha-cao-tang"
+    ],
+    "provider": "viettel",
+    "price": 255000,
+    "speed": 320,
+    "image": "mesh",
+    "tip": "Cân nhắc dùng dây liên kết hai nút Mesh."
+  },
+  "/goi-cuoc/netvt2-giaitri/": {
+    "title": "NETVT2-GIAITRI",
+    "types": [
+      "truyen-hinh"
+    ],
+    "provider": "viettel",
+    "price": 270000,
+    "speed": 380,
+    "image": "tv",
+    "tip": "Hỏi về dịch vụ phù hợp với số TV đang dùng."
+  },
+  "/goi-cuoc/netvt1-giaitri/": {
+    "title": "NETVT1-GIAITRI",
+    "types": [
+      "truyen-hinh"
+    ],
+    "provider": "viettel",
+    "price": 235000,
+    "speed": 300,
+    "image": "tv",
+    "tip": "Kiểm tra TV hỗ trợ ứng dụng hay cần đầu thu."
+  },
+  "/goi-cuoc/netvt2/": {
+    "title": "NETVT2",
+    "types": [
+      "internet",
+      "pho-bien"
+    ],
+    "provider": "viettel",
+    "price": 215000,
+    "speed": 350,
+    "image": "viettel",
+    "tip": "Dự tính băng thông khi nhiều người họp trực tuyến."
+  },
+  "/goi-cuoc/netvt1/": {
+    "title": "NETVT1",
+    "types": [
+      "internet",
+      "pho-bien"
+    ],
+    "provider": "viettel",
+    "price": 185000,
+    "speed": 300,
+    "image": "viettel",
+    "tip": "So sánh nhu cầu theo số người sử dụng đồng thời."
+  },
+  "/goi-cuoc/netvt1-h/": {
+    "title": "NETVT1-H",
+    "types": [
+      "internet",
+      "noi-thanh"
+    ],
+    "provider": "viettel",
+    "price": 195000,
+    "speed": 300,
+    "image": "viettel",
+    "tip": "Hỏi cách đi dây qua khu vực lắp nếu ở nhà thuê."
+  },
+  "/goi-cuoc/netvt2-cam1/": {
+    "title": "NETVT2-CAM1",
+    "types": [
+      "camera"
+    ],
+    "provider": "viettel",
+    "price": 275000,
+    "speed": 350,
+    "image": "camera",
+    "tip": "Đối chiếu tải lên khi mở xem camera từ xa."
+  },
+  "/goi-cuoc/netvt1-cam1/": {
+    "title": "NETVT1-CAM1",
+    "types": [
+      "camera"
+    ],
+    "provider": "viettel",
+    "price": 245000,
+    "speed": 300,
+    "image": "camera",
+    "tip": "Kiểm tra nguồn điện ở góc cần quan sát."
+  },
+  "/goi-cuoc/meshvt1-giaitri/": {
+    "title": "MESHVT1-GIAITRI",
+    "types": [
+      "truyen-hinh",
+      "nha-cao-tang"
+    ],
+    "provider": "viettel",
+    "price": 290000,
+    "speed": 400,
+    "image": "combo",
+    "tip": "Xác định vị trí của TV và điểm phát Mesh trước."
+  },
+  "/danh-muc-goi-cuoc/viettel/": {
+    "title": "Gói Internet Viettel"
+  },
+  "/danh-muc-goi-cuoc/fpt/": {
+    "title": "Gói Internet FPT"
+  },
+  "/loai-goi/doanh-nghiep/": {
+    "title": "Doanh nghiệp"
+  },
+  "/loai-goi/pho-bien/": {
+    "title": "Phổ biến"
+  },
+  "/loai-goi/nha-cao-tang/": {
+    "title": "Nhà nhiều tầng"
+  },
+  "/loai-goi/truyen-hinh/": {
+    "title": "Truyền hình"
+  },
+  "/loai-goi/camera/": {
+    "title": "Camera"
+  },
+  "/loai-goi/noi-thanh/": {
+    "title": "Nội thành"
+  },
+  "/loai-goi/toc-do-cao/": {
+    "title": "Tốc độ cao"
+  },
+  "/lap-mang/viettel/": {
+    "title": "Khu vực Viettel",
+    "intro": "Chọn tỉnh hoặc thành phố để xem tư vấn theo từng địa bàn Viettel."
+  },
+  "/lap-mang/fpt/": {
+    "title": "Khu vực FPT",
+    "intro": "Xem danh sách địa bàn có nội dung tư vấn FPT và cách xem gói phù hợp."
+  },
+  "/lap-mang/vnpt/": {
+    "title": "Khu vực VNPT",
+    "intro": "Chọn địa bàn để gửi yêu cầu kiểm tra lắp đặt VNPT."
+  },
+  "/lap-mang/viettel/ha-noi/": {
+    "title": "Hà Nội",
+    "intro": "Nếu ở chung cư có hộp mạng tại cửa vào, kiểm tra dây chờ đến các phòng trước khi chọn chỗ đặt router.",
+    "image": "apartment"
+  },
+  "/lap-mang/viettel/tp-ho-chi-minh/": {
+    "title": "TP. Hồ Chí Minh",
+    "intro": "Với nhà nhiều tầng, thử tín hiệu gần cầu thang và kiểm tra khả năng đi dây tới phòng phía sau.",
+    "image": "floors"
+  },
+  "/lap-mang/viettel/quang-ninh/": {
+    "title": "Quảng Ninh",
+    "intro": "Nơi vừa ở vừa kinh doanh nên dành một kết nối riêng cho camera hoặc máy bán hàng.",
+    "image": "office"
+  },
+  "/lap-mang/viettel/binh-duong/": {
+    "title": "Bình Dương",
+    "intro": "Với phòng thuê, hỏi chủ nhà về lối luồn dây qua hành lang trước khi đặt lịch.",
+    "image": "apartment"
+  },
+  "/lap-mang/viettel/can-tho/": {
+    "title": "Cần Thơ",
+    "intro": "Nếu TV ở xa router, kiểm tra khả năng kết nối qua cáp LAN tại chỗ đặt TV.",
+    "image": "tv"
+  },
+  "/lap-mang/viettel/dong-nai/": {
+    "title": "Đồng Nai",
+    "intro": "Kiểm tra phần sân, tầng lửng và góc làm việc nếu bố trí một đường truyền cho nhiều không gian.",
+    "image": "floors"
+  },
+  "/lap-mang/viettel/hue/": {
+    "title": "Huế",
+    "intro": "Nhà sâu nhiều phòng nên đo sóng ở hai đầu nhà trước khi chọn thêm bộ phát.",
+    "image": "mesh"
+  },
+  "/lap-mang/viettel/ca-mau/": {
+    "title": "Cà Mau",
+    "intro": "Nếu có camera ngoài nhà, dự kiến chỗ cấp điện và đường dây được che chắn.",
+    "image": "camera"
+  },
+  "/lap-mang/viettel/hung-yen/": {
+    "title": "Hưng Yên",
+    "intro": "Khi dùng tại cửa hàng, ghi lại số lượng máy tính, máy in và thiết bị thanh toán.",
+    "image": "office"
+  },
+  "/lap-mang/viettel/ninh-binh/": {
+    "title": "Ninh Bình",
+    "intro": "Với không gian đón khách, xem xét mạng khách độc lập và các phòng cần tín hiệu riêng.",
+    "image": "apartment"
+  },
+  "/lap-mang/viettel/nam-dinh/": {
+    "title": "Nam Định",
+    "intro": "Đặt router ở vị trí thoáng và ưu tiên kiểm tra vùng tín hiệu bị ngăn bởi tường dày.",
+    "image": "wifi"
+  },
+  "/lap-mang/viettel/hai-duong/": {
+    "title": "Hải Dương",
+    "intro": "Kiểm tra ổ điện và đường cáp sẵn có nếu đang chuyển nhà và muốn dùng lại thiết bị.",
+    "image": "network"
+  },
+  "/lap-mang/viettel/da-nang/": {
+    "title": "Đà Nẵng",
+    "intro": "Nếu có bàn làm việc tại phòng xa, thử gọi video vào giờ tối ở chính vị trí đó.",
+    "image": "apartment"
+  },
+  "/lap-mang/viettel/hai-phong/": {
+    "title": "Hải Phòng",
+    "intro": "Các điểm đặt camera, TV và máy tính nên được đánh dấu trước để khảo sát một lượt.",
+    "image": "combo"
+  },
+  "/lap-mang/viettel/ha-noi/dong-anh/": {
+    "title": "Đông Anh",
+    "intro": "Nhà có hai tầng và camera cổng nên đo tín hiệu ở tầng trên rồi thử riêng kết nối tải lên cho camera.",
+    "image": "floors"
+  },
+  "/lap-mang/viettel/ha-noi/hoai-duc/": {
+    "title": "Hoài Đức",
+    "intro": "Với nhà đang hoàn thiện, giữ sẵn ống luồn từ vị trí vào cáp đến tủ mạng nhỏ.",
+    "image": "network"
+  },
+  "/lap-mang/viettel/ha-noi/thanh-xuan/": {
+    "title": "Thanh Xuân",
+    "intro": "Phòng học online cách router nhiều lớp tường cần đo tại bàn học trước khi đổi gói.",
+    "image": "apartment"
+  },
+  "/lap-mang/viettel/ha-noi/nam-tu-liem/": {
+    "title": "Nam Từ Liêm",
+    "intro": "Kiểm tra hộp kỹ thuật, quy định đi dây và quy trình đưa kỹ thuật viên vào tòa nhà.",
+    "image": "apartment"
+  },
+  "/lap-mang/viettel/ha-noi/tay-ho/": {
+    "title": "Tây Hồ",
+    "intro": "Nếu làm việc tại nhà, cân nhắc nối máy tính chính qua dây thay vì dựa hoàn toàn vào Wi-Fi.",
+    "image": "office"
+  },
+  "/lap-mang/viettel/ha-noi/hoan-kiem/": {
+    "title": "Hoàn Kiếm",
+    "intro": "Trong mặt bằng nhỏ dùng chung để ở và bán hàng, đặt router tránh vướng lối đi và nguồn nhiệt.",
+    "image": "wifi"
+  },
+  "/lap-mang/viettel/ha-noi/ha-dong/": {
+    "title": "Hà Đông",
+    "intro": "Thử nút Mesh ở chiếu nghỉ cầu thang trước khi chuyển hẳn sang tầng khác.",
+    "image": "mesh"
+  },
+  "/lap-mang/viettel/ha-noi/dong-da/": {
+    "title": "Đống Đa",
+    "intro": "Nếu thuê trọ, trao đổi trước về quyền đi dây và thời hạn dịch vụ khi chuyển chỗ ở.",
+    "image": "apartment"
+  },
+  "/lap-mang/viettel/ha-noi/ba-dinh/": {
+    "title": "Ba Đình",
+    "intro": "Khi phòng khách có nhiều thiết bị giải trí, phân bố kết nối dây cho TV và Wi-Fi cho thiết bị di động.",
+    "image": "tv"
+  },
+  "/lap-mang/viettel/ha-noi/hai-ba-trung/": {
+    "title": "Hai Bà Trưng",
+    "intro": "Tường và cửa kim loại có thể làm thay đổi vùng phủ, hãy thử kết nối ở phòng đóng cửa.",
+    "image": "wifi"
+  },
+  "/lap-mang/viettel/ha-noi/hoang-mai/": {
+    "title": "Hoàng Mai",
+    "intro": "Với căn hộ mới nhận bàn giao, xác định cổng mạng nào đã đấu nối trước ngày lắp.",
+    "image": "network"
+  },
+  "/lap-mang/viettel/ha-noi/long-bien/": {
+    "title": "Long Biên",
+    "intro": "Nếu có phòng ở tầng lửng, kiểm tra chất lượng kết nối riêng ở vị trí làm việc.",
+    "image": "floors"
+  },
+  "/lap-mang/viettel/ha-noi/cau-giay/": {
+    "title": "Cầu Giấy",
+    "intro": "Thử gọi video và gửi tệp cùng lúc để xác định có cần xem thêm tốc độ tải lên.",
+    "image": "office"
+  },
+  "/lap-mang/viettel/ha-noi/bac-tu-liem/": {
+    "title": "Bắc Từ Liêm",
+    "intro": "Với nhà đông người, hỏi về thiết bị và cổng mạng trước khi chọn nhiều điểm phát.",
+    "image": "mesh"
+  },
+  "/lap-mang/viettel/tp-ho-chi-minh/quan-7/": {
+    "title": "Quận 7",
+    "intro": "Hỏi ban quản lý về vị trí hộp kỹ thuật và khung giờ khảo sát được phép.",
+    "image": "apartment"
+  },
+  "/lap-mang/viettel/tp-ho-chi-minh/quan-4/": {
+    "title": "Quận 4",
+    "intro": "Trong căn hộ nhỏ, tránh đặt router sát góc tủ hoặc ngay sau TV.",
+    "image": "apartment"
+  },
+  "/lap-mang/viettel/tp-ho-chi-minh/tan-phu/": {
+    "title": "Tân Phú",
+    "intro": "Kiểm tra xem phòng phía cuối nhà có thể đi dây mạng dọc tường hay cần nút Mesh.",
+    "image": "floors"
+  },
+  "/lap-mang/viettel/tp-ho-chi-minh/quan-11/": {
+    "title": "Quận 11",
+    "intro": "Nếu TV hay đứng hình vào buổi tối, thử mạng dây để phân biệt lỗi sóng và đường truyền.",
+    "image": "tv"
+  },
+  "/lap-mang/viettel/tp-ho-chi-minh/quan-10/": {
+    "title": "Quận 10",
+    "intro": "Với cửa hàng nhỏ, ghi lại cách máy bán hàng và máy in đang kết nối trước khi đổi mạng.",
+    "image": "office"
+  },
+  "/lap-mang/viettel/tp-ho-chi-minh/tan-binh/": {
+    "title": "Tân Bình",
+    "intro": "Kiểm tra các thiết bị cần kết nối ổn định như camera, máy làm việc và đầu thu.",
+    "image": "combo"
+  },
+  "/lap-mang/viettel/tp-ho-chi-minh/phu-nhuan/": {
+    "title": "Phú Nhuận",
+    "intro": "Khi chuyển nhà thuê, đối chiếu phí lắp và thủ tục kết thúc gói đang dùng.",
+    "image": "network"
+  },
+  "/lap-mang/viettel/tp-ho-chi-minh/binh-thanh/": {
+    "title": "Bình Thạnh",
+    "intro": "Các phòng ở xa hành lang chính nên được đo tín hiệu khi đóng cửa.",
+    "image": "mesh"
+  },
+  "/lap-mang/viettel/tp-ho-chi-minh/quan-1/": {
+    "title": "Quận 1",
+    "intro": "Văn phòng dùng nhiều cuộc họp đồng thời nên xem cả tải lên và cách bố trí mạng dây.",
+    "image": "office"
+  },
+  "/lap-mang/viettel/tp-ho-chi-minh/quan-3/": {
+    "title": "Quận 3",
+    "intro": "Nhà có tầng trên cùng ít sử dụng cần thử thực tế trước khi mua thêm bộ phát.",
+    "image": "floors"
+  },
+  "/lap-mang/fpt/ha-noi-2/": {
+    "title": "Hà Nội",
+    "intro": "Khi chuyển sang FPT, ghi lại thiết bị đang dùng và hỏi cách giữ tên Wi-Fi trong quá trình đổi.",
+    "image": "network"
+  },
+  "/lap-mang/fpt/tp-ho-chi-minh-2/": {
+    "title": "TP. Hồ Chí Minh",
+    "intro": "Đo độ trễ từ thiết bị chơi game có kết nối dây vào giờ tối trước khi chọn gói FPT.",
+    "image": "gaming"
+  },
+  "/lap-mang/fpt/da-nang-2/": {
+    "title": "Đà Nẵng",
+    "intro": "Hỏi loại TV và hình thức xem nội dung trước khi chọn gói kết hợp FPT.",
+    "image": "tv"
+  },
+  "/lap-mang/vnpt/da-nang-3/": {
+    "title": "Đà Nẵng",
+    "intro": "Chuẩn bị tên tòa nhà hoặc tuyến đường để yêu cầu tư vấn VNPT theo địa chỉ cụ thể.",
+    "image": "apartment"
+  },
+  "/kien-thuc/": {
+    "title": "Kiến thức"
+  },
+  "/kien-thuc/internet-wifi/": {
+    "title": "Internet & Wi-Fi"
+  },
+  "/kien-thuc/tin-tuc/": {
+    "title": "Tin tức"
+  },
+  "/kien-thuc/camera/": {
+    "title": "Camera"
+  },
+  "/kien-thuc/truyen-hinh/": {
+    "title": "Truyền hình"
+  },
+  "/lap-mang-viettel-1-nam/": {
+    "title": "Đăng ký Internet Viettel theo kỳ 12 tháng",
+    "category": "tin-tuc",
+    "image": "network",
+    "intro": "Bạn dự định ở cùng địa chỉ hơn một năm và muốn dự trù tiền mạng.",
+    "solution": "Yêu cầu báo giá theo tháng và cả kỳ, hỏi rõ phí thiết bị, điều kiện chuyển địa chỉ và thời điểm gia hạn.",
+    "takeaway": "Tính chi phí theo thời gian ở thực tế",
+    "link": "/huong-dan-dang-ky/"
+  },
+  "/wifi-cham-yeu-chap-chon/": {
+    "title": "Wi-Fi chậm, yếu hoặc chập chờn xử lý thế nào?",
+    "category": "internet-wifi",
+    "image": "story-unstable",
+    "intro": "Gọi video bị giật ở phòng ngủ trong khi TV gần router vẫn chạy bình thường.",
+    "solution": "Thử đứng cạnh router rồi đo lại bằng mạng dây nếu có. Nếu chỉ một phòng chậm, kiểm tra vật cản và vị trí phát sóng.",
+    "takeaway": "Đo ở cùng thời điểm trên cùng thiết bị",
+    "link": "/mesh-wifi-la-gi-khi-nao-nen-dung/"
+  },
+  "/cach-dang-ky-lap-dat-wifi-viettel-tai-nha/": {
+    "title": "Đăng ký lắp Wi-Fi Viettel tại nhà",
+    "category": "tin-tuc",
+    "image": "apartment",
+    "intro": "Bạn muốn lắp cáp quang nhưng chưa chọn được chỗ đặt router.",
+    "solution": "Chuẩn bị địa chỉ, vị trí ổ điện và đường dây có thể đi. Hỏi lại thiết bị, thời gian và báo giá trước ngày lắp.",
+    "takeaway": "Thống nhất cách đi cáp với người ở cùng",
+    "link": "/lap-mang-viettel/"
+  },
+  "/tong-dai-internet-viettel/": {
+    "title": "Tìm kênh hỗ trợ Internet Viettel",
+    "category": "tin-tuc",
+    "image": "office",
+    "intro": "Bạn cần báo lỗi liên quan tới đường dây đang sử dụng.",
+    "solution": "Kiểm tra kênh hỗ trợ được ghi trên hợp đồng, hóa đơn hoặc ứng dụng của nhà cung cấp. Ghi lại thời điểm phát sinh sự cố.",
+    "takeaway": "Phân biệt yêu cầu kỹ thuật với nhu cầu tư vấn gói",
+    "link": "/lien-he/"
+  },
+  "/bang-gia-wifi-viettel/": {
+    "title": "Cách đọc bảng giá Wi-Fi Viettel",
+    "category": "tin-tuc",
+    "image": "network",
+    "intro": "Bạn đang so sánh nhiều báo giá có cách ghi cước và phí ban đầu khác nhau.",
+    "solution": "Quy đổi về cùng đơn vị tháng và ghi riêng cước, phí lắp, thiết bị và điều kiện khu vực.",
+    "takeaway": "Lập bảng đối chiếu theo điều kiện thực tế",
+    "link": "/danh-muc-goi-cuoc/viettel/"
+  },
+  "/lap-mang-viettel-6-thang/": {
+    "title": "Đăng ký Internet Viettel theo kỳ 6 tháng",
+    "category": "tin-tuc",
+    "image": "office",
+    "intro": "Thời gian thuê nhà còn khoảng nửa năm và bạn muốn biết chi phí trọn kỳ.",
+    "solution": "So sánh phương thức đóng theo tháng với trả trước. Kiểm tra quy định nếu chuyển chỗ ở hoặc cần dừng sớm.",
+    "takeaway": "Giữ lại báo giá và ngày bắt đầu chu kỳ",
+    "link": "/lap-mang-viettel-1-nam/"
+  },
+  "/cach-doi-mat-khau-wifi-viettel/": {
+    "title": "Đổi mật khẩu Wi-Fi tại nhà",
+    "category": "internet-wifi",
+    "image": "wifi",
+    "intro": "Bạn muốn thu hồi mật khẩu đã chia sẻ với nhiều người trước đây.",
+    "solution": "Mở ứng dụng hoặc trang quản lý do nhà sản xuất hướng dẫn. Đổi mật khẩu Wi-Fi, sau đó kết nối lại với các thiết bị đang sử dụng.",
+    "takeaway": "Dùng mật khẩu riêng, đủ dài và dễ quản lý",
+    "link": "/wifi-cham-yeu-chap-chon/"
+  },
+  "/goi-cuoc-internet-viettel-re-nhat/": {
+    "title": "Chọn gói Internet Viettel khi cần tiết kiệm",
+    "category": "tin-tuc",
+    "image": "viettel",
+    "intro": "Bạn muốn giảm chi phí mạng nhưng vẫn cần đủ cho học tập và xem video.",
+    "solution": "Liệt kê các thiết bị dùng đồng thời. Tính cả phí ban đầu và dịch vụ bổ sung để so sánh theo cùng số tháng.",
+    "takeaway": "Chọn theo thiết bị hoạt động cùng lúc",
+    "link": "/loai-goi/pho-bien/"
+  },
+  "/nha-tro-co-lap-internet-duoc-khong/": {
+    "title": "Nhà trọ có lắp Internet riêng được không?",
+    "category": "internet-wifi",
+    "image": "apartment",
+    "intro": "Wi-Fi dùng chung quá tải vào buổi tối nhưng bạn chưa biết có được kéo dây riêng hay không.",
+    "solution": "Hỏi chủ nhà về quyền đi dây, vị trí hộp kỹ thuật và khả năng thay đổi sau khi hết hạn thuê.",
+    "takeaway": "Thống nhất phần chi phí do mỗi bên chịu",
+    "link": "/huong-dan-dang-ky/"
+  },
+  "/wifi-gia-re-cho-sinh-vien/": {
+    "title": "Wi-Fi cho sinh viên có ngân sách giới hạn",
+    "category": "internet-wifi",
+    "image": "wifi",
+    "intro": "Hai người ở chung phòng cần học trực tuyến và chia tiền mạng.",
+    "solution": "Thống nhất khung giờ thường sử dụng, số thiết bị và cách chia phí ban đầu trước khi đăng ký.",
+    "takeaway": "Kiểm tra tín hiệu ở cả hai chỗ ngồi",
+    "link": "/nha-tro-co-lap-internet-duoc-khong/"
+  },
+  "/mesh-wifi-la-gi-khi-nao-nen-dung/": {
+    "title": "Mesh Wi-Fi là gì và khi nào nên dùng?",
+    "category": "internet-wifi",
+    "image": "mesh",
+    "intro": "Nhà nhiều phòng có vùng mất kết nối dù router chính hoạt động tốt.",
+    "solution": "Đặt nút phụ ở vị trí còn sóng tốt. Nếu nhà đã có cáp mạng, thử kết nối dây giữa các nút để giảm phụ thuộc vào sóng.",
+    "takeaway": "Bố trí thử trước khi cố định thiết bị",
+    "link": "/lap-mang-viettel/mesh-wifi-viettel/"
+  },
+  "/lap-them-modem-wifi-phu/": {
+    "title": "Lắp thêm bộ phát Wi-Fi phụ",
+    "category": "internet-wifi",
+    "image": "mesh",
+    "intro": "Bạn muốn phủ Wi-Fi tới phòng làm việc ở cuối nhà.",
+    "solution": "Kiểm tra khả năng dùng thiết bị ở chế độ điểm truy cập và đi dây từ router chính. Thử tốc độ tại phòng mới.",
+    "takeaway": "Chọn vị trí tránh tủ kim loại và nguồn nhiệt",
+    "link": "/mesh-wifi-la-gi-khi-nao-nen-dung/"
+  },
+  "/lap-mang-chung-cu/": {
+    "title": "Chuẩn bị lắp Internet cho căn hộ chung cư",
+    "category": "truyen-hinh",
+    "image": "apartment",
+    "intro": "Bạn chuẩn bị nhận nhà và muốn dùng Internet cùng TV ở phòng khách.",
+    "solution": "Hỏi ban quản lý về nhà mạng có thể khảo sát, hộp cáp và khung giờ kỹ thuật. Kiểm tra dây chờ từ hộp mạng đến TV.",
+    "takeaway": "Chọn địa bàn trước khi hẹn khảo sát",
+    "link": "/lap-mang/viettel/ha-noi/"
+  },
+  "/toc-do-mang-bao-nhieu-la-manh/": {
+    "title": "Tốc độ mạng bao nhiêu phù hợp với nhu cầu?",
+    "category": "internet-wifi",
+    "image": "gaming",
+    "intro": "Một người chơi game trong khi người khác gọi video và đồng bộ dữ liệu.",
+    "solution": "Đo tải xuống, tải lên và độ trễ ở thời điểm sử dụng thường xuyên. Kiểm tra qua dây để phân biệt giới hạn của Wi-Fi.",
+    "takeaway": "Đánh giá độ ổn định cùng với tốc độ",
+    "link": "/loai-goi/toc-do-cao/"
+  },
+  "/nen-chon-goi-internet-nao-cho-gia-dinh/": {
+    "title": "Chọn gói Internet cho gia đình",
+    "category": "internet-wifi",
+    "image": "stream",
+    "intro": "Gia đình có TV, điện thoại và hai người thường làm việc tại nhà.",
+    "solution": "Chọn theo số thiết bị dùng cùng thời điểm và khoảng cách tới router. Tách nhu cầu truyền hình nếu dùng ứng dụng riêng.",
+    "takeaway": "Kiểm tra phòng cần gọi video trước",
+    "link": "/lap-mang-viettel/internet-viettel-gia-dinh/"
+  },
+  "/phi-hoa-mang-la-gi/": {
+    "title": "Phí hòa mạng là gì?",
+    "category": "tin-tuc",
+    "image": "network",
+    "intro": "Báo giá có một dòng phí ban đầu bên cạnh cước hàng tháng.",
+    "solution": "Hỏi phạm vi công việc được tính trong phí, điều kiện miễn giảm và thiết bị có được bàn giao hay cho mượn.",
+    "takeaway": "Ghi rõ chi phí một lần và chi phí định kỳ",
+    "link": "/chinh-sach-thanh-toan/"
+  },
+  "/wifi-7-viettel/": {
+    "title": "Wi-Fi 7 Viettel: những điều cần kiểm tra",
+    "category": "internet-wifi",
+    "image": "gaming",
+    "intro": "Bạn cân nhắc thay router để cải thiện kết nối trên thiết bị đời mới.",
+    "solution": "Xem chuẩn Wi-Fi mà máy đang hỗ trợ, giới hạn đường truyền và kích thước căn nhà trước khi đổi.",
+    "takeaway": "Thử ngay tại thiết bị thực tế",
+    "link": "/loai-goi/toc-do-cao/"
+  },
+  "/lap-mang-sola-park/": {
+    "title": "Chuẩn bị lắp Internet ở Sola Park",
+    "category": "camera",
+    "image": "security",
+    "intro": "Bạn muốn thử kết nối camera trong căn hộ sau khi nhận nhà.",
+    "solution": "Hỏi ban quản lý cách đi dây, kiểm tra ổ điện ở góc lắp camera và xin xác nhận nhà mạng theo địa chỉ cụ thể.",
+    "takeaway": "Ghi vị trí dự kiến để tư vấn chính xác",
+    "link": "/lap-mang-viettel/internet-camera-viettel/"
+  },
+  "/lap-mang-chung-cu-lumiere-evergreen/": {
+    "title": "Chuẩn bị kết nối ở Lumière Evergreen",
+    "category": "truyen-hinh",
+    "image": "tv",
+    "intro": "Bạn dự định dùng TV trong phòng khách và phát nội dung từ điện thoại.",
+    "solution": "Kiểm tra ổ mạng cạnh TV và thiết bị có thể dùng. Hỏi giờ khảo sát, quy định thi công và phương án Wi-Fi cho phòng xa.",
+    "takeaway": "Xác nhận dịch vụ truyền hình phù hợp thiết bị",
+    "link": "/loai-goi/truyen-hinh/"
+  },
+  "/lap-mang-chung-cu-lumi-ha-noi/": {
+    "title": "Khảo sát lắp mạng ở khu căn hộ Lumi Hà Nội",
+    "category": "camera",
+    "image": "camera",
+    "intro": "Bạn cần Internet cho làm việc và muốn lắp camera trong phòng khách.",
+    "solution": "Vẽ sơ đồ vị trí router, camera và ổ điện. Hỏi rõ đường đi cáp có thể sử dụng và lịch tiếp nhận kỹ thuật.",
+    "takeaway": "Thử kết nối ở đúng góc đặt camera",
+    "link": "/lap-mang/viettel/ha-noi/"
+  },
+  "/nen-lap-mang-viettel-fpt-hay-vnpt/": {
+    "title": "So sánh Viettel, FPT và VNPT khi chọn mạng",
+    "category": "tin-tuc",
+    "image": "hero",
+    "intro": "Bạn có ba lựa chọn trên giấy nhưng chưa xác nhận địa chỉ có thể lắp.",
+    "solution": "Kiểm tra khả năng khảo sát trước, sau đó so sánh tổng phí, thiết bị, điều kiện và kênh hỗ trợ trên cùng nhu cầu.",
+    "takeaway": "Đối chiếu từng điểm với báo giá tại địa chỉ",
+    "link": "/lap-mang-vnpt/"
+  },
+  "/goi-cuoc/": {
+    "title": "Kho gói cước"
+  }
+}
