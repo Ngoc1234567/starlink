@@ -1,0 +1,7 @@
+.local/
+.env
+wp-content/uploads/
+wp-content/plugins/*
+!wp-content/plugins/dichvustarlink-core/
+wp-content/themes/*
+!wp-content/themes/dichvustarlink/

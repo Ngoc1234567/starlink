@@ -1,0 +1,95 @@
+document.documentElement.classList.add('js');
+
+const navigation = document.querySelector('.site-navigation');
+const mobileToggle = document.querySelector('.mobile-toggle');
+const search = document.querySelector('.header-search');
+const submenuButtons = [];
+
+function setMobile(open) {
+    navigation?.classList.toggle('is-open', open);
+    mobileToggle?.setAttribute('aria-expanded', String(open));
+}
+
+function setSubmenu(button, open) {
+    button.setAttribute('aria-expanded', String(open));
+    button.parentElement.classList.toggle('sub-open', open);
+}
+
+mobileToggle?.addEventListener('click', () => {
+    const open = mobileToggle.getAttribute('aria-expanded') !== 'true';
+    setMobile(open);
+    if (!open && search) search.open = false;
+});
+
+navigation?.querySelectorAll('.menu-item-has-children').forEach((item, index) => {
+    const submenu = item.querySelector(':scope > .sub-menu');
+    const link = item.querySelector(':scope > a');
+    if (!submenu || !link) return;
+    submenu.id = 'dvsl-submenu-' + index;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'sub-toggle';
+    button.setAttribute('aria-label', 'Các nhóm gói của ' + link.textContent.trim());
+    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-controls', submenu.id);
+    button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" class="icon" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>';
+    submenu.before(button);
+    submenuButtons.push(button);
+    button.addEventListener('click', () => {
+        const open = button.getAttribute('aria-expanded') !== 'true';
+        submenuButtons.forEach(other => setSubmenu(other, other === button && open));
+    });
+});
+
+search?.addEventListener('toggle', () => {
+    if (search.open) search.querySelector('input')?.focus();
+});
+
+document.addEventListener('click', event => {
+    if (search?.open && !search.contains(event.target)) search.open = false;
+    submenuButtons.forEach(button => {
+        if (!button.parentElement.contains(event.target)) setSubmenu(button, false);
+    });
+
+    const link = event.target.closest('[data-focus-form]');
+    const target = link ? document.querySelector('#tu-van input[type=tel]') : null;
+    if (target && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+        event.preventDefault();
+        if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+        document.getElementById('tu-van').scrollIntoView();
+        target.focus({preventScroll: true});
+    }
+});
+
+document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    if (search?.open) {
+        search.open = false;
+        search.querySelector('summary')?.focus();
+        return;
+    }
+    const openSubmenu = submenuButtons.find(button => button.getAttribute('aria-expanded') === 'true');
+    if (openSubmenu) {
+        setSubmenu(openSubmenu, false);
+        openSubmenu.focus();
+        return;
+    }
+    if (mobileToggle?.getAttribute('aria-expanded') === 'true') {
+        setMobile(false);
+        mobileToggle.focus();
+    }
+});
+
+document.addEventListener('submit', event => {
+    if (event.target.matches('.wpcf7-form.submitting')) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+    }
+}, true);
+
+document.addEventListener('wpcf7submit', event => {
+    const support = event.target.nextElementSibling;
+    if (support?.matches('.form-support')) {
+        support.hidden = !['mail_failed', 'spam', 'aborted'].includes(event.detail.status);
+    }
+});

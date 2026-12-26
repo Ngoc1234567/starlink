@@ -1,0 +1,55 @@
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: local-demo
+      MARIADB_ROOT_PASSWORD: local-root-demo
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  wordpress:
+    image: wordpress:php8.4-apache
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: local-demo
+      WORDPRESS_DEBUG: "1"
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_ENVIRONMENT_TYPE', 'local');
+      DVSL_SMTP_HOST: mailpit
+    volumes: &wordpress_volumes
+      - wordpress:/var/www/html
+      - ./wp-content/themes/dichvustarlink:/var/www/html/wp-content/themes/dichvustarlink:ro
+      - ./wp-content/plugins/dichvustarlink-core:/var/www/html/wp-content/plugins/dichvustarlink-core:ro
+      - ./tools/local-mail.php:/var/www/html/wp-content/mu-plugins/dvsl-local-mail.php:ro
+  cli:
+    image: wordpress:cli-php8.4
+    user: "33:33"
+    profiles: ["cli"]
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: local-demo
+      WORDPRESS_DEBUG: "1"
+      DVSL_SMTP_HOST: mailpit
+    volumes: *wordpress_volumes
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports:
+      - "127.0.0.1:8025:8025"
+volumes:
+  database:
+  wordpress:

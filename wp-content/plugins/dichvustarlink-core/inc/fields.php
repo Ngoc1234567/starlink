@@ -1,0 +1,68 @@
+<?php
+defined('ABSPATH') || exit;
+
+add_action('acf/init', function () {
+    $groups = [
+        'home' => ['Banner và nội dung trang chủ', 'page_type', 'front_page', [
+            'hero_kicker' => ['Dòng giới thiệu', 'text'],
+            'hero_title' => ['Tiêu đề banner', 'text'],
+            'hero_highlight' => ['Cụm từ nhấn màu', 'text'],
+            'hero_description' => ['Mô tả banner', 'textarea'],
+            'hero_image' => ['Ảnh thiết bị', 'image'],
+            'hero_background' => ['Ảnh nền banner', 'image'],
+            'featured_posts' => ['Bài nổi bật', 'relationship', ['post_type' => ['post'], 'max' => 4]],
+            'service_ids' => ['Giải pháp hiển thị', 'relationship', ['post_type' => ['dvsl_service'], 'max' => 4]],
+        ]],
+        'provider' => ['Trang nhà mạng', 'page_template', 'page-provider.php', [
+            'provider_term' => ['Nhà mạng', 'taxonomy', ['taxonomy' => 'dvsl_provider', 'field_type' => 'select', 'allow_null' => 1]],
+            'hero_image' => ['Ảnh thiết bị', 'image'],
+            'intro' => ['Giới thiệu', 'textarea'],
+            'featured_plans' => ['Gói nổi bật cùng nhà mạng', 'relationship', ['post_type' => ['dvsl_plan'], 'max' => 2]],
+            'promotion' => ['Thông tin ưu đãi đã xác minh', 'textarea'],
+            'coverage' => ['Khu vực hỗ trợ', 'textarea', ['instructions' => 'Mỗi dòng một khu vực. Thêm | URL nếu có trang thông tin.']],
+        ]],
+        'plan' => ['Chi tiết gói cước', 'post_type', 'dvsl_plan', [
+            'monthly_price' => ['Giá tháng (VNĐ)', 'number', ['instructions' => 'Để trống để hiển thị Liên hệ.']],
+            'download_mbps' => ['Tải xuống (Mbps)', 'number'],
+            'upload_mbps' => ['Tải lên (Mbps)', 'number'],
+            'equipment' => ['Thiết bị', 'text'],
+            'benefits' => ['Lợi ích', 'textarea', ['instructions' => 'Mỗi dòng một mục.']],
+            'promotion' => ['Ưu đãi', 'textarea'],
+            'conditions' => ['Điều kiện áp dụng', 'textarea'],
+            'coverage' => ['Khu vực áp dụng', 'textarea', ['instructions' => 'Mỗi dòng một khu vực. Thêm | URL nếu có trang thông tin.']],
+            'is_active' => ['Đang mở tư vấn', 'true_false', ['ui' => 1]],
+        ]],
+        'service' => ['Chi tiết giải pháp', 'post_type', 'dvsl_service', [
+            'benefits' => ['Lợi ích', 'textarea', ['instructions' => 'Mỗi dòng một mục.']],
+            'target_url' => ['Đường dẫn đích', 'url'],
+            'target_type' => ['Nhóm gói đích', 'taxonomy', ['taxonomy' => 'dvsl_plan_type', 'field_type' => 'select', 'allow_null' => 1]],
+        ]],
+    ];
+    foreach ($groups as $id => [$title, $param, $value, $definitions]) {
+        $fields = [];
+        foreach ($definitions as $name => $definition) {
+            [$label, $type] = $definition;
+            $fields[] = array_merge([
+                'key' => "field_dvsl_{$id}_{$name}", 'name' => $name, 'label' => $label, 'type' => $type,
+            ], in_array($type, ['relationship', 'taxonomy', 'image'], true) ? ['return_format' => 'id'] : [],
+                $type === 'number' ? ['min' => 0, 'step' => 'any'] : [], $definition[2] ?? []);
+        }
+        acf_add_local_field_group([
+            'key' => 'group_dvsl_' . $id, 'title' => $title, 'fields' => $fields,
+            'location' => [[['param' => $param, 'operator' => '==', 'value' => $value]]],
+        ]);
+    }
+});
+
+add_filter('acf/validate_value/key=field_dvsl_provider_featured_plans', function ($valid, $value) {
+    if ($valid !== true || !$value) {
+        return $valid;
+    }
+    $provider = absint($_POST['acf']['field_dvsl_provider_provider_term'] ?? 0);
+    foreach ((array) $value as $plan) {
+        if (!$provider || !dvsl_plan_is_open(absint($plan), $provider)) {
+            return 'Chọn gói đang mở thuộc đúng nhà mạng.';
+        }
+    }
+    return $valid;
+}, 10, 2);
