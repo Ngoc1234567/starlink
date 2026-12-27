@@ -50,10 +50,6 @@ if ($hotline || $zalo_url) : ?>
             <?php endforeach; ?>
         </div>
     </div>
-    <div class="wrap footer-bottom">
-        <span>© <?php echo esc_html(wp_date('Y') . ' ' . dvsl_brand()); ?></span>
-        <?php if (dvsl_privacy_link()) : ?><a href="<?php echo esc_url(dvsl_privacy_link()); ?>">Chính sách riêng tư</a><?php endif; ?>
-    </div>
 </footer>
 <?php wp_footer(); ?>
 </body>

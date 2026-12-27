@@ -26,6 +26,18 @@
     "equipment": "Cân nhắc router chính kèm cổng mạng dây cho TV hoặc máy tính cố định.",
     "question": "Khi nào cần tăng tốc độ gói?",
     "answer": "Nếu mạng dây vẫn chậm khi nhiều người dùng cùng lúc, hãy đối chiếu nhu cầu với tốc độ của gói.",
+    "guide_points": [
+      ["Căn hộ nhỏ, ít thiết bị chạy cùng lúc", "Bắt đầu từ nhu cầu học, làm việc và xem video hằng ngày. Thử đặt router ở vị trí thoáng gần khu vực thường sử dụng trước khi tính thêm bộ phát."],
+      ["Nhiều người làm việc và giải trí cùng lúc", "Ghi lại khung giờ đông người dùng nhất. Nếu thường vừa họp video, vừa xem truyền hình và sao lưu tệp, hãy so sánh cả tốc độ tải xuống lẫn tải lên."],
+      ["Phòng xa hoặc có nhiều vật cản", "Nếu đứng gần router vẫn dùng tốt nhưng vào phòng xa lại yếu, ưu tiên xem lại vị trí phát và phương án Mesh. Đo tại bàn làm việc, phòng ngủ và khu vực đặt TV."]
+    ],
+    "equipment_detail": "Nếu cần nối TV hoặc máy tính qua cáp, kiểm tra số cổng LAN và đường đi dây. Với căn hộ đã có tủ kỹ thuật, xác nhận nơi đặt router để tủ kín không làm vùng phát Wi-Fi kém đi.",
+    "cost_note": "Hỏi rõ cước tháng, phí lắp đặt, thiết bị đi kèm và tổng tiền cần thanh toán ban đầu. Nếu có ưu đãi khi trả trước, đối chiếu mức cước sau khi ưu đãi kết thúc.",
+    "install_checklist": ["Chuẩn bị địa chỉ, số căn hoặc tầng và thời gian có thể tiếp kỹ thuật viên.", "Đánh dấu phòng cần Wi-Fi tốt và vị trí có ổ điện.", "Khi bàn giao, đo kết nối gần router và tại vị trí sử dụng hằng ngày."],
+    "faqs": [
+      ["Chung cư có cần thêm bộ phát Mesh không?", "Tùy mặt bằng và vật cản. Thử Wi-Fi trong các phòng khi đóng cửa. Nếu phòng xa thường mất kết nối, hỏi về Mesh hoặc điểm phát có dây."],
+      ["Có thể hẹn lắp vào ngày nào?", "Lịch phụ thuộc địa chỉ và khả năng triển khai. Gửi địa chỉ cùng khung giờ phù hợp để xác nhận trước khi sắp xếp."]
+    ],
     "provider": "viettel"
   },
   "/lap-mang-viettel/mesh-wifi-viettel/": {
@@ -37,6 +49,18 @@
     "equipment": "Nếu đã có sẵn đường dây mạng giữa các phòng, hỏi về kết nối dây cho từng nút Mesh.",
     "question": "Có nên đặt nút ở điểm mất sóng?",
     "answer": "Nên đặt nút ở vị trí còn nhận tín hiệu đủ tốt để chuyển tiếp.",
+    "guide_points": [
+      ["Phòng xa router nhưng còn bắt được tín hiệu", "Thử đặt nút phụ ở hành lang hoặc điểm giữa hai phòng. Kiểm tra lại khi cửa đóng để chọn vị trí trước khi cố định thiết bị."],
+      ["Các tầng đã có sẵn ổ mạng", "Kiểm tra ổ nào nối về router chính và nhờ kỹ thuật viên thử đường dây. Hỏi thiết bị có hỗ trợ dùng dây cho đường kết nối giữa các nút không."],
+      ["Gần router cũng chậm", "Thử bằng cáp mạng tại router và kiểm tra vào thời điểm hay gặp vấn đề. Kết quả này giúp quyết định nên xử lý đường truyền hay mở rộng vùng phủ."]
+    ],
+    "equipment_detail": "Ghi lại model router hiện có và số nút dự định dùng. Khi nhận thiết bị, hỏi cách quản lý hệ thống, chuyển vị trí nút và xem trạng thái kết nối của từng điểm phát.",
+    "cost_note": "Đối chiếu gói có bao nhiêu nút đi kèm, chi phí thêm nút và phí kéo dây nếu chọn kết nối có dây. Hỏi rõ thiết bị thuộc diện bàn giao hay cho mượn.",
+    "install_checklist": ["Phác sơ đồ phòng, đánh dấu những chỗ thường yếu Wi-Fi.", "Kiểm tra ổ điện gần các vị trí dự kiến đặt nút.", "Thử di chuyển giữa các phòng trong khi gọi video để kiểm tra vùng phủ thực tế."],
+    "faqs": [
+      ["Có dùng lại router đang có được không?", "Cần kiểm tra model và cách kết nối mà bộ Mesh hỗ trợ. Gửi ảnh tem thiết bị cho kỹ thuật viên trước khi đặt mua thêm."],
+      ["Làm sao biết cần bao nhiêu nút?", "Bắt đầu từ những phòng cần kết nối tốt và vật cản giữa chúng. Đo thực tế sau khi bố trí từng nút để tránh lắp thêm thiết bị không cần thiết."]
+    ],
     "provider": "viettel"
   },
   "/lap-mang-viettel/internet-viettel-doanh-nghiep/": {
@@ -48,6 +72,18 @@
     "equipment": "Hỏi số cổng LAN, vị trí tủ mạng và phương án tách Wi-Fi khách.",
     "question": "Nên kiểm tra điều gì trước khi đổi mạng?",
     "answer": "Ghi nhận các hệ thống có yêu cầu riêng về IP và chọn thời điểm thay đổi ít ảnh hưởng vận hành.",
+    "guide_points": [
+      ["Văn phòng dùng họp video và chia sẻ tệp", "Ước tính số người họp đồng thời và lượng tệp tải lên. Ưu tiên kết nối dây cho máy cố định hoặc khu vực thường họp nhóm."],
+      ["Cửa hàng có mạng bán hàng và Wi-Fi khách", "Liệt kê máy tính tiền, máy in và các thiết bị cần hoạt động liên tục. Hỏi cách tách Wi-Fi khách để quản lý riêng thiết bị vận hành."],
+      ["Có máy chủ hoặc truy cập từ xa", "Ghi rõ yêu cầu về địa chỉ IP và các dịch vụ đang hoạt động. Nếu chưa chắc cần IP tĩnh, nhờ người phụ trách kỹ thuật xác nhận trước khi chốt gói."]
+    ],
+    "equipment_detail": "Xác định vị trí tủ mạng, số cổng dây và các khu vực cần thêm điểm phát. Khi bàn giao, lưu sơ đồ kết nối và thông tin người phụ trách thiết bị.",
+    "cost_note": "So sánh tổng chi phí cho đường truyền, thiết bị, khảo sát và hạng mục kéo dây. Xác nhận riêng các lựa chọn như IP tĩnh hoặc hỗ trợ kỹ thuật nếu có nhu cầu.",
+    "install_checklist": ["Chuẩn bị sơ đồ văn phòng và danh sách thiết bị quan trọng.", "Chọn khung giờ triển khai ít ảnh hưởng đến bán hàng hoặc họp trực tuyến.", "Thử các nghiệp vụ thiết yếu như in hóa đơn, họp video và truy cập từ xa khi bàn giao."],
+    "faqs": [
+      ["Mọi cửa hàng đều cần IP tĩnh không?", "Chỉ nên đăng ký khi hệ thống có yêu cầu cụ thể, chẳng hạn dịch vụ nội bộ cần điểm truy cập cố định. Kiểm tra với bên vận hành phần mềm trước."],
+      ["Có nên ngắt đường mạng cũ ngay khi lắp xong?", "Nên kiểm tra đường mới với các nghiệp vụ quan trọng trước. Nếu việc gián đoạn ảnh hưởng lớn, hỏi về phương án chuyển đổi theo từng bước."]
+    ],
     "provider": "viettel"
   },
   "/lap-mang-viettel/internet-camera-viettel/": {
@@ -59,6 +95,18 @@
     "equipment": "Xác minh cách lưu trữ video và quyền truy cập của người trong nhà.",
     "question": "Camera có cần kết nối liên tục không?",
     "answer": "Điều đó tùy cách lưu trữ và nhu cầu xem từ xa. Hãy kiểm tra tài liệu thiết bị cụ thể.",
+    "guide_points": [
+      ["Chủ yếu xem trực tiếp và nhận thông báo", "Ghi lại nơi đặt điện thoại và camera, kiểm tra tín hiệu tại điểm lắp. Thử cuộc gọi hoặc video khi có nhiều thiết bị cùng dùng mạng."],
+      ["Có nhiều camera hoặc thường xem từ xa", "Hỏi lưu lượng tải lên ước tính theo số camera, độ phân giải và cách ghi hình. So sánh với tốc độ tải lên của từng gói nếu đã có thông số."],
+      ["Vị trí lắp xa router hoặc ngoài trời", "Kiểm tra cách cấp điện, đường dây khả thi và điều kiện che chắn. Chọn thiết bị theo vị trí thực tế và muốn xem được phần nào của căn nhà hoặc cửa hàng."]
+    ],
+    "equipment_detail": "Đối chiếu camera, nguồn điện, giá đỡ và phương án lưu video. Khi bàn giao, kiểm tra quyền truy cập, đổi mật khẩu mặc định và thử xem trực tiếp từ điện thoại.",
+    "cost_note": "Hỏi rõ số camera đi kèm, phí lắp và chi phí lưu video nếu chọn dịch vụ trả phí. Kiểm tra điều kiện bổ sung camera về sau.",
+    "install_checklist": ["Xác định góc lắp, nguồn điện và đường dây có thể sử dụng.", "Chọn cách lưu video và những người được phép truy cập.", "Thử phát lại và xem từ một kết nối khác khi bàn giao."],
+    "faqs": [
+      ["Nên chọn lưu trên thẻ nhớ hay trên mạng?", "So sánh thời gian lưu, cách lấy lại bản ghi và chi phí định kỳ. Hỏi rõ tính năng phụ thuộc vào từng mẫu camera và gói dịch vụ."],
+      ["Wi-Fi yếu ở chỗ gắn camera thì làm gì?", "Đo tín hiệu tại chính vị trí dự kiến lắp. Kỹ thuật viên có thể đánh giá việc đổi vị trí thiết bị, thêm điểm phát hoặc đi dây nếu camera hỗ trợ."]
+    ],
     "provider": "viettel"
   },
   "/lap-mang-viettel/internet-truyen-hinh-viettel/": {
@@ -70,6 +118,18 @@
     "equipment": "Đối chiếu điều khiển, cổng TV và thiết bị được bàn giao.",
     "question": "Truyền hình có cần đầu thu?",
     "answer": "Thiết bị phụ thuộc lựa chọn dịch vụ và khả năng của TV hiện tại.",
+    "guide_points": [
+      ["TV thông minh dùng ứng dụng", "Ghi lại model và hệ điều hành của TV. Kiểm tra dịch vụ có ứng dụng tương thích và có đúng nhóm kênh hoặc chương trình thường xem không."],
+      ["TV cần đầu thu", "Kiểm tra cổng vào của TV, ổ điện và chỗ đặt đầu thu. Nếu có thể đi dây từ router đến TV, hỏi kỹ thuật viên cách bố trí gọn."],
+      ["Nhiều màn hình xem cùng lúc", "Liệt kê số TV và thiết bị di động sẽ sử dụng. Hỏi giới hạn màn hình đồng thời, số thiết bị đi kèm và phí nếu cần thêm thiết bị."]
+    ],
+    "equipment_detail": "Khi nhận thiết bị, đối chiếu đầu thu, cáp và điều khiển nếu gói có bao gồm. Thử chuyển kênh, phát lại và mở ứng dụng thường dùng trước khi kết thúc buổi lắp.",
+    "cost_note": "So sánh cước Internet, phần truyền hình và nội dung tính phí riêng. Xác nhận tổng cước sau ưu đãi nếu gói được báo theo thời gian khuyến mại.",
+    "install_checklist": ["Chuẩn bị model TV, số màn hình và danh sách nhóm kênh muốn xem.", "Kiểm tra vị trí router, ổ điện và cổng kết nối ở phía TV.", "Thử xem trên từng màn hình dự kiến sử dụng khi bàn giao."],
+    "faqs": [
+      ["Có dùng gói cho nhiều TV được không?", "Tùy gói và thiết bị. Báo trước số TV để kiểm tra tài khoản, thiết bị bổ sung và mức cước liên quan."],
+      ["Xem truyền hình qua Wi-Fi hay dây mạng?", "Đo chất lượng Wi-Fi tại chỗ đặt TV. Nếu dễ đi dây và TV hoặc đầu thu hỗ trợ cổng LAN, có thể thử kết nối dây khi Wi-Fi tại đó thiếu ổn định."]
+    ],
     "provider": "viettel"
   },
   "/lap-mang-viettel/internet-viettel-nha-nhieu-tang/": {
@@ -81,6 +141,18 @@
     "equipment": "Nối dây tới nút phụ ở tầng xa nếu đường truyền qua sàn bê tông không ổn định.",
     "question": "Mỗi tầng có cần một nút riêng?",
     "answer": "Đo tại vị trí sử dụng thực tế. Số nút phụ thuộc vật cản, mặt bằng và cách đi dây.",
+    "guide_points": [
+      ["Nhà có sẵn dây mạng giữa các tầng", "Kiểm tra đầu dây ở từng tầng và vị trí dây tập trung. Ưu tiên khảo sát các điểm phát có thể dùng đường dây sẵn trước khi đi dây mới."],
+      ["Nhà ống hoặc sàn dày, tín hiệu yếu ở cuối nhà", "Đo gần cầu thang và tại phòng xa trên từng tầng. Dựa vào kết quả để chọn vị trí nút phụ, tránh đặt trong tủ kín hoặc ngay chỗ mất sóng."],
+      ["Có bàn làm việc hay TV cần kết nối ổn định", "Đánh dấu thiết bị cố định và xem có thể kéo dây đến điểm sử dụng hay không. Kiểm tra chất lượng kết nối trong giờ cả nhà thường dùng mạng."]
+    ],
+    "equipment_detail": "Kiểm tra số nút Mesh, cổng mạng và ổ điện theo từng tầng. Nếu phải đi dây mới, thống nhất trước đường đi, điểm khoan và vị trí đặt thiết bị với người phụ trách nhà.",
+    "cost_note": "Yêu cầu tách cước tháng, phí thêm nút và công đi dây trong báo giá. Hỏi cách tính phí nếu sau khảo sát phải đổi vị trí hoặc bổ sung một tầng.",
+    "install_checklist": ["Vẽ sơ đồ tầng, đánh dấu ổ điện, ổ mạng và phòng cần ưu tiên.", "Thống nhất nơi đặt router chính, các nút phụ và lối đi dây.", "Đo Wi-Fi tại phòng xa nhất của từng tầng trước khi bàn giao."],
+    "faqs": [
+      ["Thêm nút Mesh có làm tăng tốc độ gói không?", "Nút phụ giúp mở rộng vùng phủ nếu được bố trí phù hợp. Muốn đánh giá tốc độ đường truyền, đo tại router chính và đối chiếu với thông số của gói."],
+      ["Có cần đi dây xuyên tầng không?", "Tùy kết quả khảo sát. Nếu liên kết không dây giữa các tầng thiếu ổn định, hỏi cách dùng đường dây sẵn hoặc phương án đi dây ít ảnh hưởng nội thất."]
+    ],
     "provider": "viettel"
   },
   "/dieu-khoan-su-dung/": {
@@ -156,7 +228,7 @@
     ]
   },
   "/gioi-thieu/": {
-    "title": "Giới thiệu dichvustarlink",
+    "title": "Giới thiệu StarLink",
     "intro": "Tìm thông tin tham khảo về cáp quang và thiết bị Wi-Fi.",
     "sections": [
       [

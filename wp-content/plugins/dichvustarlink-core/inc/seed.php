@@ -203,7 +203,7 @@ function dvsl_seed_command($args, $flags) {
         'hero_title' => 'Internet phù hợp, kết nối theo cách của bạn.',
         'hero_highlight' => 'kết nối theo cách của bạn.',
         'hero_description' => 'Khám phá Internet Viettel và FPT, so sánh giải pháp Wi-Fi và chọn gói phù hợp với nơi bạn sống và làm việc.',
-        'hero_image' => $images['hero'], 'hero_background' => $images['background'],
+        'hero_background' => $images['background'],
         'featured_posts' => array_values(array_filter(array_slice($articles, 0, 4))),
         'service_ids' => array_values(array_filter($services)),
     ]);
@@ -241,7 +241,7 @@ function dvsl_seed_command($args, $flags) {
         'post_content' => '<!-- wp:paragraph --><p>Bản minh họa cho môi trường thử nghiệm. Biểu mẫu thu thập thông tin bạn nhập để phản hồi yêu cầu tư vấn. Chủ website cần cập nhật thông tin liên hệ, mục đích, thời gian lưu và quyền của người gửi trước khi công khai.</p><!-- /wp:paragraph -->',
     ]);
     $settings = (array) get_option('dvsl_settings', []);
-    $settings += ['brand' => 'dichvustarlink', 'privacy' => $privacy];
+    $settings += ['brand' => 'StarLink', 'privacy' => $privacy];
     foreach (dvsl_form_definitions() as $kind => $definition) {
         if (!array_key_exists('form_' . $kind, $settings)) {
             $settings['form_' . $kind] = dvsl_seed_form($kind, $definition, $from, $to);

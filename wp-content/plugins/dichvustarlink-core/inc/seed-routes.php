@@ -12,8 +12,9 @@ function dvsl_subpage_paragraph($value) {
     return '<!-- wp:paragraph --><p>' . esc_html($value) . '</p><!-- /wp:paragraph -->';
 }
 
-function dvsl_subpage_heading($value) {
-    return '<!-- wp:heading --><h2 class="wp-block-heading">' . esc_html($value) . '</h2><!-- /wp:heading -->';
+function dvsl_subpage_heading($value, $level = 2) {
+    $attributes = $level === 2 ? '' : ' {"level":' . $level . '}';
+    return sprintf('<!-- wp:heading%s --><h%d class="wp-block-heading">%s</h%d><!-- /wp:heading -->', $attributes, $level, esc_html($value), $level);
 }
 
 function dvsl_subpage_content($route, $data) {
@@ -34,11 +35,29 @@ function dvsl_subpage_content($route, $data) {
         $markup = dvsl_subpage_heading('Kiểm tra nhu cầu') . dvsl_subpage_paragraph($data['tip'])
             . dvsl_subpage_heading('Xác nhận trước khi đăng ký') . dvsl_subpage_paragraph('Tên thiết bị, cước, tốc độ và điều kiện trên trang này là dữ liệu minh họa. Hãy xác nhận thông tin thực tế trước khi đặt lịch.');
     } elseif ($route['template'] === 'page-service.php') {
-        $markup = dvsl_subpage_heading('Hướng dẫn chọn gói') . dvsl_subpage_paragraph($data['scenario'])
-            . dvsl_subpage_heading('Thiết bị nên kiểm tra') . dvsl_subpage_paragraph($data['equipment'])
-            . dvsl_subpage_heading('Câu hỏi thường gặp')
-            . '<!-- wp:details --><details class="wp-block-details"><summary>' . esc_html($data['question'])
-            . '</summary>' . dvsl_subpage_paragraph($data['answer']) . '</details><!-- /wp:details -->';
+        $markup = dvsl_subpage_heading('Hướng dẫn chọn gói') . dvsl_subpage_paragraph($data['scenario']);
+        foreach ($data['guide_points'] ?? [] as [$heading, $copy]) {
+            $markup .= dvsl_subpage_heading($heading, 3) . dvsl_subpage_paragraph($copy);
+        }
+        $markup .= dvsl_subpage_heading('Thiết bị nên kiểm tra') . dvsl_subpage_paragraph($data['equipment']);
+        if (!empty($data['equipment_detail'])) {
+            $markup .= dvsl_subpage_paragraph($data['equipment_detail']);
+        }
+        if (!empty($data['cost_note'])) {
+            $markup .= dvsl_subpage_heading('Chi phí và ưu đãi cần xác nhận') . dvsl_subpage_paragraph($data['cost_note']);
+        }
+        if (!empty($data['install_checklist'])) {
+            $markup .= dvsl_subpage_heading('Chuẩn bị trước khi lắp đặt') . '<!-- wp:list --><ul class="wp-block-list">';
+            foreach ($data['install_checklist'] as $item) {
+                $markup .= '<!-- wp:list-item --><li>' . esc_html($item) . '</li><!-- /wp:list-item -->';
+            }
+            $markup .= '</ul><!-- /wp:list -->';
+        }
+        $markup .= dvsl_subpage_heading('Câu hỏi thường gặp');
+        foreach (array_merge([[$data['question'], $data['answer']]], $data['faqs'] ?? []) as [$question, $answer]) {
+            $markup .= '<!-- wp:details --><details class="wp-block-details"><summary>' . esc_html($question)
+                . '</summary>' . dvsl_subpage_paragraph($answer) . '</details><!-- /wp:details -->';
+        }
     } else {
         if ($route['template'] === 'page.php' && !empty($data['intro'])) {
             $markup = dvsl_subpage_paragraph($data['intro']);

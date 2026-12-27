@@ -6,8 +6,9 @@ $highlight = dvsl_meta('hero_highlight', $id) ?: 'kết nối theo cách của b
 $title_parts = $highlight ? explode($highlight, $hero_title, 2) : [$hero_title];
 $background = wp_get_attachment_image_url((int) dvsl_meta('hero_background', $id), 'full');
 ?>
-<section class="home-hero"<?php if ($background) : ?> style="background-image:url('<?php echo esc_url($background); ?>')"<?php endif; ?>>
-    <div class="wrap hero-grid">
+<section class="home-hero"<?php if ($background) : ?> style="--hero-image:url('<?php echo esc_url($background); ?>')"<?php endif; ?>>
+    <?php get_template_part('template-parts/hero-carousel', null, ['page_id' => $id]); ?>
+    <div class="wrap">
         <div class="hero-copy">
             <div class="eyebrow"><span></span><?php echo esc_html(dvsl_meta('hero_kicker', $id) ?: 'TƯ VẤN INTERNET CÁP QUANG'); ?></div>
             <h1><?php echo esc_html($title_parts[0]); ?><?php if (isset($title_parts[1])) : ?><em><?php echo esc_html($highlight); ?></em><?php echo esc_html($title_parts[1]); ?><?php endif; ?></h1>
@@ -21,11 +22,6 @@ $background = wp_get_attachment_image_url((int) dvsl_meta('hero_background', $id
                 <?php endif; ?>
             </div>
         </div>
-        <div class="hero-visual">
-            <?php echo dvsl_image((int) dvsl_meta('hero_image', $id), 'hero', 'Router Wi-Fi, laptop và điện thoại trong không gian xanh nhạt', true); ?>
-        </div>
-    </div>
-    <div class="wrap">
         <section class="quick-panel" id="tu-van">
             <div class="quick-intro"><span class="icon-tile"><?php echo dvsl_icon('phone'); ?></span><div><h2>Đăng ký tư vấn nhanh</h2><p>Để lại số điện thoại để được tư vấn gói phù hợp.</p></div></div>
             <?php dvsl_form('quick'); ?>
@@ -108,7 +104,7 @@ if ($services) : ?>
     <div class="section-heading"><h2>Khu vực hỗ trợ</h2><p>Kiểm tra khả năng lắp đặt theo địa chỉ của bạn.</p></div>
     <?php get_template_part('template-parts/coverage'); ?>
 </section>
-<section class="section section-dark">
+<section class="section section-tint">
     <div class="wrap">
         <div class="section-heading"><h2>Vì sao chọn <?php echo esc_html(dvsl_brand()); ?>?</h2></div>
         <div class="grid three">

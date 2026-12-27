@@ -39,7 +39,6 @@
                 <summary class="icon-button"><?php echo dvsl_icon('search'); ?><span class="screen-reader-text">Tìm kiếm</span></summary>
                 <div class="search-popover"><?php get_search_form(['input_id' => 'header']); ?></div>
             </details>
-            <a class="button button-primary header-cta" <?php dvsl_consult_link_attrs(dvsl_page_link('lien-he')); ?>><?php echo dvsl_icon('chat'); ?> Tư vấn ngay</a>
         </nav>
     </div>
 </header>

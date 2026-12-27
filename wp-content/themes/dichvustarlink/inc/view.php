@@ -19,7 +19,7 @@ function dvsl_consult_link_attrs($fallback, $focus_form = false) {
 }
 
 function dvsl_brand() {
-    return dvsl_option('brand') ?: (get_bloginfo('name') ?: 'dichvustarlink');
+    return dvsl_option('brand') ?: (get_bloginfo('name') ?: 'StarLink');
 }
 
 function dvsl_page($slug) {
@@ -61,22 +61,25 @@ function dvsl_icon($name, $class = '') {
     return '<svg aria-hidden="true" class="icon ' . esc_attr($class) . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' . ($paths[$name] ?? '') . '</svg>';
 }
 
-function dvsl_image($id, $fallback, $alt, $hero = false) {
+function dvsl_image($id, $fallback, $alt, $hero = false, $options = []) {
+    $priority = $options['fetchpriority'] ?? 'high';
     if ($id && wp_attachment_is_image($id)) {
-        $attr = ['sizes' => $hero ? '(max-width: 760px) 92vw, 575px' : '(max-width: 560px) 90vw, (max-width: 900px) 46vw, 390px'];
+        $sizes = $hero ? '(max-width: 760px) 92vw, 575px' : '(max-width: 560px) 90vw, (max-width: 900px) 46vw, 390px';
+        $attr = ['sizes' => $options['sizes'] ?? $sizes];
         if (!get_post_meta($id, '_wp_attachment_image_alt', true)) {
             $attr['alt'] = $alt;
         }
         if ($hero) {
-            $attr['fetchpriority'] = 'high';
+            $attr['fetchpriority'] = $priority;
             $attr['loading'] = 'eager';
         }
         return wp_get_attachment_image($id, $hero ? 'large' : 'dvsl_tile', false, $attr);
     }
     if ($fallback) {
+        $filename = pathinfo($fallback, PATHINFO_EXTENSION) ? $fallback : $fallback . '.jpg';
         return sprintf('<img src="%s" alt="%s" width="1000" height="667" %s decoding="async">',
-            esc_url(dvsl_asset('images/' . $fallback . '.jpg')), esc_attr($alt),
-            $hero ? 'fetchpriority="high"' : 'loading="lazy"');
+            esc_url(dvsl_asset('images/' . $filename)), esc_attr($alt),
+            $hero ? 'fetchpriority="' . esc_attr($priority) . '"' : 'loading="lazy"');
     }
     return '<div class="image-placeholder" aria-hidden="true">' . dvsl_icon('book') . '</div>';
 }
