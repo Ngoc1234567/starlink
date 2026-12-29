@@ -240,7 +240,7 @@ summary::-webkit-details-marker { display:none; }
 
 .reason { border-radius:var(--radius); padding:20px; background:var(--white); border:1px solid var(--line); }
 .reason h3 { margin-top:13px; }
-.site-footer { background:#262124; color:#ede7e9; padding-block:45px 16px; }
+.site-footer { background:#211d1f; color:#ede7e9; padding-block:45px 16px; }
 .footer-brand,.footer-grid h2 { color:var(--white); }
 .footer-brand .brand-mark { background:var(--white); color:var(--accent); }
 .footer-grid { display:grid; grid-template-columns:1.3fr 1fr 1fr 1.05fr; gap:25px; }
