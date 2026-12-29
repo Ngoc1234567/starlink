@@ -41,7 +41,7 @@ if ($hotline || $zalo_url) : ?>
                 <a href="<?php echo esc_url(get_category_link($term)); ?>"><?php echo esc_html($term->name); ?></a>
             <?php endforeach; ?>
         </div>
-        <div><h2>Hỗ trợ</h2><?php dvsl_contact_channels(true); ?>
+        <div><h2>Hỗ trợ</h2><?php dvsl_contact_channels(false, ['phone', 'chat']); ?>
             <?php foreach ([
                 'gioi-thieu' => 'Giới thiệu', 'huong-dan-dang-ky' => 'Hướng dẫn đăng ký', 'chinh-sach-bao-mat' => 'Bảo mật',
                 'chinh-sach-thanh-toan' => 'Thanh toán', 'dieu-khoan-su-dung' => 'Điều khoản sử dụng', 'lien-he' => 'Liên hệ',
@@ -50,6 +50,7 @@ if ($hotline || $zalo_url) : ?>
             <?php endforeach; ?>
         </div>
     </div>
+    <p class="wrap footer-copyright">Copyright 2027 © <strong>StarLink. All rights reserved</strong></p>
 </footer>
 <?php wp_footer(); ?>
 </body>

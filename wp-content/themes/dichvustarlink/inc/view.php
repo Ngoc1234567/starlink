@@ -131,7 +131,7 @@ function dvsl_coverage($text) {
     echo '</ul>';
 }
 
-function dvsl_contact_channels($show_empty = false) {
+function dvsl_contact_channels($show_empty = false, array $excluded_icons = []) {
     $contacts = [
         ['phone', dvsl_option('hotline'), 'tel:' . dvsl_option('hotline')],
         ['mail', dvsl_option('email'), 'mailto:' . dvsl_option('email')],
@@ -139,7 +139,9 @@ function dvsl_contact_channels($show_empty = false) {
         ['pin', dvsl_option('address'), ''],
         ['clock', dvsl_option('hours'), ''],
     ];
-    $contacts = array_filter($contacts, static function ($contact) { return $contact[1] !== ''; });
+    $contacts = array_filter($contacts, static function ($contact) use ($excluded_icons) {
+        return $contact[1] !== '' && !in_array($contact[0], $excluded_icons, true);
+    });
     if (!$contacts) {
         if ($show_empty) {
             echo '<p class="muted">Thông tin liên hệ đang được cập nhật.</p>';
