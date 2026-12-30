@@ -10,9 +10,9 @@ $background = wp_get_attachment_image_url((int) dvsl_meta('hero_background', $id
     <?php get_template_part('template-parts/hero-carousel', null, ['page_id' => $id]); ?>
     <div class="wrap">
         <div class="hero-copy">
-            <div class="eyebrow"><span></span><?php echo esc_html(dvsl_meta('hero_kicker', $id) ?: 'TƯ VẤN INTERNET CÁP QUANG'); ?></div>
+            <div class="eyebrow"><span></span><?php echo esc_html(dvsl_meta('hero_kicker', $id) ?: 'TƯ VẤN INTERNET STARLINK'); ?></div>
             <h1><?php echo esc_html($title_parts[0]); ?><?php if (isset($title_parts[1])) : ?><em><?php echo esc_html($highlight); ?></em><?php echo esc_html($title_parts[1]); ?><?php endif; ?></h1>
-            <p><?php echo esc_html(dvsl_meta('hero_description', $id) ?: 'Khám phá Internet Viettel và FPT, so sánh giải pháp Wi-Fi và chọn gói phù hợp với nơi bạn sống và làm việc.'); ?></p>
+            <p><?php echo esc_html(dvsl_meta('hero_description', $id) ?: 'Khám phá Internet Starlink, so sánh giải pháp Wi-Fi và chọn gói phù hợp với chi phí và công việc.'); ?></p>
             <div class="hero-actions">
                 <a class="button button-primary" <?php dvsl_consult_link_attrs('#tu-van', true); ?>>Nhận tư vấn <?php echo dvsl_icon('arrow'); ?></a>
                 <?php if (dvsl_option('hotline')) : ?>
@@ -30,7 +30,7 @@ $background = wp_get_attachment_image_url((int) dvsl_meta('hero_background', $id
 </section>
 
 <section class="wrap section" id="nha-mang">
-    <div class="section-heading center"><h2>Đăng ký Internet cáp quang</h2><p>Chọn nhà mạng để xem các nhóm gói và điều kiện lắp đặt.</p></div>
+    <div class="section-heading center"><h2>Đăng ký Internet Vệ Tinh Starlink</h2><p>Chọn nhà mạng để xem các nhóm gói và điều kiện lắp đặt.</p></div>
     <div class="provider-grid">
         <?php foreach (dvsl_routes() as $slug => $label) :
             $provider_page = dvsl_page($slug);
@@ -60,7 +60,7 @@ $services = get_posts(array_merge(['post_type' => 'dvsl_service', 'posts_per_pag
 if ($services) : ?>
 <section class="section section-tint">
     <div class="wrap">
-        <div class="section-heading"><h2>Giải pháp cho không gian của bạn</h2><p>Kết nối theo từng nhu cầu sử dụng.</p></div>
+        <div class="section-heading"><h2>Giải pháp Internet Starlink</h2><p>Kết nối theo từng nhu cầu sử dụng.</p></div>
         <div class="grid four">
             <?php foreach ($services as $service) :
                 $service_id = $service->ID;
@@ -126,5 +126,15 @@ if ($services) : ?>
         $featured ? ['post__in' => $featured, 'orderby' => 'post__in'] : []));
     get_template_part('template-parts/post-grid', null, ['query' => $posts_query]);
     ?>
+</section>
+<section class="section section-tint partner-section" aria-labelledby="partners-title">
+    <div class="wrap">
+        <div class="section-heading center"><h2 id="partners-title">Đối tác</h2></div>
+        <ul class="partner-logos">
+            <?php foreach (['orbita' => 'ORBITA', 'novalink' => 'novalink', 'blueport' => 'BLUEPORT', 'aeronet' => 'AERONET', 'seawave' => 'seawave', 'vectora' => 'VECTORA'] as $slug => $name) : ?>
+                <li class="partner-logo"><img src="<?php echo esc_url(dvsl_asset('images/partners/' . $slug . '.svg')); ?>" alt="<?php echo esc_attr($name . ' — logo minh họa'); ?>" width="260" height="80" loading="lazy" decoding="async"></li>
+            <?php endforeach; ?>
+        </ul>
+    </div>
 </section>
 <?php get_footer(); ?>

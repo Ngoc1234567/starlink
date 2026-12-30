@@ -23,6 +23,11 @@ function dvsl_brand() {
 }
 
 function dvsl_page($slug) {
+    // Keep provider lookups working after the public Saigontel URL changes.
+    if ($slug === 'lap-mang-fpt') {
+        $page = get_page_by_path('starlink-saigontel');
+        if ($page) return $page;
+    }
     return get_page_by_path($slug);
 }
 

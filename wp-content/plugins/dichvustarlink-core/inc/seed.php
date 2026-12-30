@@ -199,10 +199,10 @@ function dvsl_seed_command($args, $flags) {
         update_option('show_on_front', 'page');
     }
     dvsl_seed_meta($home, 'home', [
-        'hero_kicker' => 'TƯ VẤN INTERNET CÁP QUANG',
+        'hero_kicker' => 'TƯ VẤN INTERNET STARLINK',
         'hero_title' => 'Internet phù hợp, kết nối theo cách của bạn.',
         'hero_highlight' => 'kết nối theo cách của bạn.',
-        'hero_description' => 'Khám phá Internet Viettel và FPT, so sánh giải pháp Wi-Fi và chọn gói phù hợp với nơi bạn sống và làm việc.',
+        'hero_description' => 'Khám phá Internet Starlink, so sánh giải pháp Wi-Fi và chọn gói phù hợp với chi phí và công việc.',
         'hero_background' => $images['background'],
         'featured_posts' => array_values(array_filter(array_slice($articles, 0, 4))),
         'service_ids' => array_values(array_filter($services)),

@@ -22,17 +22,18 @@ if ($hotline || $zalo_url) : ?>
     <div class="wrap footer-grid">
         <div>
             <a class="footer-brand" href="<?php echo esc_url(home_url('/')); ?>"><span class="brand-mark"><?php echo dvsl_icon('wifi'); ?></span><?php echo esc_html(dvsl_brand()); ?></a>
-            <p><?php echo esc_html(get_bloginfo('description') ?: 'Tư vấn Internet cáp quang và Wi-Fi cho gia đình, cửa hàng và văn phòng.'); ?></p>
+            <p><?php echo esc_html(get_bloginfo('description') ?: 'Tư vấn Internet Starlink cho gia đình, tàu cá, doanh nghiệp vận tải.'); ?></p>
         </div>
-        <div><h2>Dịch vụ</h2>
-            <?php foreach (dvsl_routes() as $slug => $label) :
+        <div><h2>Điều hướng</h2>
+            <?php if (has_nav_menu('primary')) : ?>
+                <nav aria-label="Điều hướng chân trang">
+                    <?php wp_nav_menu(['theme_location' => 'primary', 'container' => false, 'menu_class' => 'footer-menu', 'depth' => 1, 'fallback_cb' => false]); ?>
+                </nav>
+            <?php else : foreach (dvsl_routes() as $slug => $label) :
                 $page = dvsl_page($slug);
                 if (!$page || $page->post_status !== 'publish') continue; ?>
                 <a href="<?php echo esc_url(get_permalink($page)); ?>"><?php echo esc_html($label); ?></a>
-            <?php endforeach; ?>
-            <?php if (dvsl_area_root_link('vnpt')) : ?><a href="<?php echo esc_url(dvsl_area_root_link('vnpt')); ?>">Khu vực VNPT</a><?php endif; ?>
-            <?php if (get_post_type_archive_link('dvsl_plan')) : ?><a href="<?php echo esc_url(get_post_type_archive_link('dvsl_plan')); ?>">Kho gói cước</a><?php endif; ?>
-            <a <?php dvsl_consult_link_attrs(dvsl_page_link('lien-he')); ?>>Liên hệ tư vấn</a>
+            <?php endforeach; endif; ?>
         </div>
         <div><h2>Kiến thức</h2>
             <?php foreach (dvsl_site_categories() as $slug) :

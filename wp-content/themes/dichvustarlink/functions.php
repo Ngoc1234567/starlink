@@ -3,6 +3,16 @@ defined('ABSPATH') || exit;
 require __DIR__ . '/inc/view.php';
 require __DIR__ . '/inc/subpages.php';
 
+add_action('template_redirect', function () {
+    global $wp;
+    if (trim($wp->request, '/') !== 'lap-mang-fpt') return;
+    $page = get_page_by_path('starlink-saigontel');
+    if ($page && $page->post_status === 'publish') {
+        wp_safe_redirect(get_permalink($page), 301);
+        exit;
+    }
+});
+
 add_action('after_setup_theme', function () {
     add_theme_support('title-tag');
     add_theme_support('post-thumbnails');
