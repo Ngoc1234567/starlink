@@ -74,6 +74,44 @@ function dvsl_seed_image($key, $alt, $path) {
     return $id;
 }
 
+function dvsl_seed_partners($home) {
+    if (!$home || metadata_exists('post', $home, 'partner_ids')) return;
+    if (!in_array(wp_get_environment_type(), ['local', 'development', 'staging'], true)) {
+        WP_CLI::error('Chỉ tạo đối tác mẫu trên local, development hoặc staging.');
+    }
+    $ids = [];
+    foreach (['orbita' => 'ORBITA', 'novalink' => 'novalink', 'blueport' => 'BLUEPORT', 'aeronet' => 'AERONET', 'seawave' => 'seawave', 'vectora' => 'VECTORA'] as $slug => $name) {
+        $partner = dvsl_seed_post('dvsl_partner', $slug, $name);
+        if (!$partner) continue;
+        if (!metadata_exists('post', $partner, 'logo')) {
+            $path = get_theme_file_path('assets/images/partners/' . $slug . '.svg');
+            if (!is_readable($path)) continue;
+            // Import only the trusted, bundled SVGs; do not enable SVG uploads globally.
+            $allow_svg = static function ($mimes) {
+                $mimes['svg'] = 'image/svg+xml';
+                return $mimes;
+            };
+            add_filter('upload_mimes', $allow_svg);
+            try {
+                $upload = wp_upload_bits('dvsl-partner-' . $slug . '.svg', null, file_get_contents($path));
+            } finally {
+                remove_filter('upload_mimes', $allow_svg);
+            }
+            if ($upload['error']) WP_CLI::error($upload['error']);
+            $logo = wp_insert_attachment([
+                'post_title' => $name, 'post_mime_type' => 'image/svg+xml',
+                'post_status' => 'inherit',
+            ], $upload['file'], $partner, true);
+            if (is_wp_error($logo)) WP_CLI::error($logo->get_error_message());
+            wp_update_attachment_metadata($logo, ['width' => 260, 'height' => 80]);
+            update_post_meta($logo, '_wp_attachment_image_alt', $name);
+            update_field('field_dvsl_partner_logo', $logo, $partner);
+        }
+        $ids[] = $partner;
+    }
+    dvsl_seed_meta($home, 'home', ['partners_enabled' => 1, 'partners_title' => 'Đối tác', 'partner_ids' => $ids]);
+}
+
 function dvsl_seed_form($kind, $definition, $from, $to) {
     $title = 'dichvustarlink • ' . $definition['title'];
     $forms = get_posts([
@@ -208,6 +246,7 @@ function dvsl_seed_command($args, $flags) {
         'service_ids' => array_values(array_filter($services)),
     ]);
 
+    dvsl_seed_partners($home);
     $menu_groups = [];
     foreach ($data['providers'] as $slug => $provider) {
         $featured = [];
@@ -241,7 +280,7 @@ function dvsl_seed_command($args, $flags) {
         'post_content' => '<!-- wp:paragraph --><p>Bản minh họa cho môi trường thử nghiệm. Biểu mẫu thu thập thông tin bạn nhập để phản hồi yêu cầu tư vấn. Chủ website cần cập nhật thông tin liên hệ, mục đích, thời gian lưu và quyền của người gửi trước khi công khai.</p><!-- /wp:paragraph -->',
     ]);
     $settings = (array) get_option('dvsl_settings', []);
-    $settings += ['brand' => 'StarLink', 'privacy' => $privacy];
+    $settings += ['brand' => 'Starlink Việt Nam', 'privacy' => $privacy];
     foreach (dvsl_form_definitions() as $kind => $definition) {
         if (!array_key_exists('form_' . $kind, $settings)) {
             $settings['form_' . $kind] = dvsl_seed_form($kind, $definition, $from, $to);

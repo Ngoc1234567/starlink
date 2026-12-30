@@ -19,7 +19,7 @@ function dvsl_consult_link_attrs($fallback, $focus_form = false) {
 }
 
 function dvsl_brand() {
-    return dvsl_option('brand') ?: (get_bloginfo('name') ?: 'StarLink');
+    return dvsl_option('brand') ?: (get_bloginfo('name') ?: 'Starlink Việt Nam');
 }
 
 function dvsl_page($slug) {

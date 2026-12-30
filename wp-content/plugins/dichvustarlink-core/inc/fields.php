@@ -14,6 +14,13 @@ add_action('acf/init', function () {
             'hero_background' => ['Ảnh nền banner', 'image'],
             'featured_posts' => ['Bài nổi bật', 'relationship', ['post_type' => ['post'], 'max' => 4]],
             'service_ids' => ['Giải pháp hiển thị', 'relationship', ['post_type' => ['dvsl_service'], 'max' => 4]],
+            'partners_enabled' => ['Hiển thị đối tác', 'true_false', ['ui' => 1, 'default_value' => 1]],
+            'partners_title' => ['Tiêu đề mục đối tác', 'text', ['default_value' => 'Đối tác']],
+            'partner_ids' => ['Đối tác hiển thị', 'relationship', ['post_type' => ['dvsl_partner'], 'instructions' => 'Tạo đối tác và tải logo ở mục Đối tác. Chọn và kéo thả để sắp xếp thứ tự. Để trống để ẩn danh sách.']],
+        ]],
+        'partner' => ['Thông tin đối tác', 'post_type', 'dvsl_partner', [
+            'logo' => ['Logo đối tác', 'image', ['required' => 1, 'preview_size' => 'medium', 'instructions' => 'Chọn logo từ Thư viện. Nên dùng PNG hoặc WebP nền trong suốt.']],
+            'website' => ['Website đối tác', 'url', ['instructions' => 'Không bắt buộc. Để trống nếu chỉ hiển thị logo.']],
         ]],
         'provider' => ['Trang nhà mạng', 'page_template', 'page-provider.php', [
             'provider_term' => ['Nhà mạng', 'taxonomy', ['taxonomy' => 'dvsl_provider', 'field_type' => 'select', 'allow_null' => 1]],

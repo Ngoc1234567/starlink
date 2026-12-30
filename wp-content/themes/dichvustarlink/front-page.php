@@ -127,14 +127,34 @@ if ($services) : ?>
     get_template_part('template-parts/post-grid', null, ['query' => $posts_query]);
     ?>
 </section>
+<?php
+$partner_ids = array_filter(array_map('absint', (array) dvsl_meta('partner_ids', $id)));
+$partners_enabled = !metadata_exists('post', $id, 'partners_enabled') || (bool) dvsl_meta('partners_enabled', $id);
+$partners = $partners_enabled && $partner_ids ? get_posts([
+    'post_type' => 'dvsl_partner', 'post_status' => 'publish', 'has_password' => false,
+    'post__in' => $partner_ids, 'orderby' => 'post__in', 'posts_per_page' => -1,
+]) : [];
+$partners = array_filter($partners, static function ($partner) {
+    return wp_attachment_is_image((int) dvsl_meta('logo', $partner->ID));
+});
+if ($partners) : ?>
 <section class="section section-tint partner-section" aria-labelledby="partners-title">
     <div class="wrap">
-        <div class="section-heading center"><h2 id="partners-title">Đối tác</h2></div>
+        <div class="section-heading center"><h2 id="partners-title"><?php echo esc_html(dvsl_meta('partners_title', $id) ?: 'Đối tác'); ?></h2></div>
         <ul class="partner-logos">
-            <?php foreach (['orbita' => 'ORBITA', 'novalink' => 'novalink', 'blueport' => 'BLUEPORT', 'aeronet' => 'AERONET', 'seawave' => 'seawave', 'vectora' => 'VECTORA'] as $slug => $name) : ?>
-                <li class="partner-logo"><img src="<?php echo esc_url(dvsl_asset('images/partners/' . $slug . '.svg')); ?>" alt="<?php echo esc_attr($name . ' — logo minh họa'); ?>" width="260" height="80" loading="lazy" decoding="async"></li>
+            <?php foreach ($partners as $partner) :
+                $website = esc_url(dvsl_meta('website', $partner->ID), ['http', 'https']);
+                $logo = wp_get_attachment_image((int) dvsl_meta('logo', $partner->ID), 'medium', false, [
+                    'alt' => $partner->post_title, 'loading' => 'lazy', 'decoding' => 'async',
+                ]);
+                ?>
+                <li class="partner-logo">
+                    <?php if ($website) : ?><a href="<?php echo $website; ?>" target="_blank" rel="noopener noreferrer"><?php echo $logo; ?></a>
+                    <?php else : echo $logo; endif; ?>
+                </li>
             <?php endforeach; ?>
         </ul>
     </div>
 </section>
+<?php endif; ?>
 <?php get_footer(); ?>

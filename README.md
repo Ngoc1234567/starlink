@@ -48,6 +48,7 @@ Qua DirectAdmin có thể giải nén hai ZIP riêng lẻ và tải thư mục `
 
 ## Chỉnh nội dung
 
+- Tại **Đối tác**, thêm tên, chọn logo trong Thư viện và nhập website nếu có. Trong **Trang chủ → Banner và nội dung trang chủ**, dùng **Hiển thị đối tác**, **Tiêu đề mục đối tác** và **Đối tác hiển thị** để bật/tắt, chọn và kéo thả thứ tự logo. Chỉ đối tác đã xuất bản và có logo hợp lệ được hiển thị. Để trống danh sách để ẩn khối. Các logo mẫu chỉ được nạp bằng lệnh seed ở môi trường thử; khi triển khai hosting, tạo đối tác và chọn danh sách trong WP Admin.
 - Tại trang chủ, dùng nhóm **Banner và nội dung trang chủ** để thay tiêu đề, đoạn mô tả, ảnh, bài nổi bật và giải pháp. Cụm nhấn màu phải xuất hiện nguyên văn trong tiêu đề.
 - Tại **Gói cước**, tạo mỗi gói với một nhà mạng, nhóm gói, giá, tốc độ, thiết bị, điều kiện và trạng thái **Đang mở tư vấn**. Để trống giá để hiện **Liên hệ**. Dùng trường **Thứ tự** để sắp xếp. Khi bỏ trạng thái mở, gói được bỏ khỏi trang nhà mạng, tìm kiếm và luồng gửi yêu cầu.
 - Tại trang nhà mạng, chọn đúng nhà mạng và tối đa hai gói nổi bật cùng mạng. Khu vực dùng mỗi dòng một địa danh. Có thể thêm `| URL` sau địa danh. Chỉ thêm khu vực đã xác minh. Dùng block **Chi tiết** trong Gutenberg cho các câu hỏi đóng mở.

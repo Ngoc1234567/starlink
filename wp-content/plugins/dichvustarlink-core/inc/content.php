@@ -14,6 +14,11 @@ function dvsl_register_content() {
         'public' => false, 'show_ui' => true, 'show_in_rest' => true, 'menu_icon' => 'dashicons-lightbulb',
         'supports' => ['title', 'editor', 'thumbnail', 'excerpt', 'page-attributes'],
     ]);
+    register_post_type('dvsl_partner', [
+        'labels' => ['name' => 'Đối tác', 'singular_name' => 'Đối tác', 'add_new_item' => 'Thêm đối tác'],
+        'public' => false, 'show_ui' => true, 'show_in_rest' => true, 'menu_icon' => 'dashicons-groups',
+        'supports' => ['title', 'page-attributes'],
+    ]);
     register_post_type('dvsl_area', [
         'labels' => ['name' => 'Khu vực', 'singular_name' => 'Khu vực'],
         'public' => true, 'hierarchical' => true, 'show_in_rest' => true, 'menu_icon' => 'dashicons-location-alt',
