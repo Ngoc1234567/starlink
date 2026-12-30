@@ -79,37 +79,8 @@ function dvsl_seed_partners($home) {
     if (!in_array(wp_get_environment_type(), ['local', 'development', 'staging'], true)) {
         WP_CLI::error('Chỉ tạo đối tác mẫu trên local, development hoặc staging.');
     }
-    $ids = [];
-    foreach (['orbita' => 'ORBITA', 'novalink' => 'novalink', 'blueport' => 'BLUEPORT', 'aeronet' => 'AERONET', 'seawave' => 'seawave', 'vectora' => 'VECTORA'] as $slug => $name) {
-        $partner = dvsl_seed_post('dvsl_partner', $slug, $name);
-        if (!$partner) continue;
-        if (!metadata_exists('post', $partner, 'logo')) {
-            $path = get_theme_file_path('assets/images/partners/' . $slug . '.svg');
-            if (!is_readable($path)) continue;
-            // Import only the trusted, bundled SVGs; do not enable SVG uploads globally.
-            $allow_svg = static function ($mimes) {
-                $mimes['svg'] = 'image/svg+xml';
-                return $mimes;
-            };
-            add_filter('upload_mimes', $allow_svg);
-            try {
-                $upload = wp_upload_bits('dvsl-partner-' . $slug . '.svg', null, file_get_contents($path));
-            } finally {
-                remove_filter('upload_mimes', $allow_svg);
-            }
-            if ($upload['error']) WP_CLI::error($upload['error']);
-            $logo = wp_insert_attachment([
-                'post_title' => $name, 'post_mime_type' => 'image/svg+xml',
-                'post_status' => 'inherit',
-            ], $upload['file'], $partner, true);
-            if (is_wp_error($logo)) WP_CLI::error($logo->get_error_message());
-            wp_update_attachment_metadata($logo, ['width' => 260, 'height' => 80]);
-            update_post_meta($logo, '_wp_attachment_image_alt', $name);
-            update_field('field_dvsl_partner_logo', $logo, $partner);
-        }
-        $ids[] = $partner;
-    }
-    dvsl_seed_meta($home, 'home', ['partners_enabled' => 1, 'partners_title' => 'Đối tác', 'partner_ids' => $ids]);
+    $result = dvsl_import_sample_partners($home);
+    if (is_wp_error($result)) WP_CLI::error($result->get_error_message());
 }
 
 function dvsl_seed_form($kind, $definition, $from, $to) {

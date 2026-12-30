@@ -12,6 +12,7 @@ require __DIR__ . '/inc/content.php';
 require __DIR__ . '/inc/routes.php';
 require __DIR__ . '/inc/settings.php';
 require __DIR__ . '/inc/fields.php';
+require __DIR__ . '/inc/partners.php';
 require __DIR__ . '/inc/forms.php';
 
 register_activation_hook(__FILE__, function () {
