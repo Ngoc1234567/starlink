@@ -1,11 +1,12 @@
 <?php $has_sample = false; ?>
-<div class="section-heading"><h2 id="service-plan-comparison">So sánh gói cước Viettel</h2></div>
+<div class="section-heading"><h2 id="service-plan-comparison"><?php echo esc_html($args['title'] ?? 'So sánh gói cước Viettel'); ?></h2></div>
 <div class="surface service-plan-table" role="region" aria-labelledby="service-plan-comparison" tabindex="0">
     <table>
         <thead>
             <tr><th scope="col">Gói cước</th><th scope="col">Tốc độ tải xuống</th><th scope="col">Thiết bị</th><th scope="col">Cước tháng</th></tr>
         </thead>
         <tbody>
+            <?php if (!$args['plans']) : ?><tr><td colspan="4">Thông tin gói cước đang được cập nhật. Vui lòng liên hệ tư vấn.</td></tr><?php endif; ?>
             <?php foreach ($args['plans'] as $plan) : ?>
                 <?php
                 $sample = (bool) dvsl_meta('_dvsl_sample', $plan->ID);

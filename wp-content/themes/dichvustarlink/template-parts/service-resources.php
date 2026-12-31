@@ -7,11 +7,11 @@ $services = get_pages([
 $services = array_filter($services, static function ($service) use ($args) {
     return (int) $service->ID !== (int) $args['id'];
 });
-$area_url = dvsl_area_root_link('viettel');
+$area_url = empty($args['starlink']) ? dvsl_area_root_link('viettel') : '';
 ?>
 <?php if ($services || $area_url) : ?>
     <section class="wrap section">
-        <div class="section-heading"><h2>Giải pháp Viettel theo nhu cầu khác</h2></div>
+        <div class="section-heading"><h2><?php echo esc_html(empty($args['starlink']) ? 'Giải pháp Viettel theo nhu cầu khác' : 'Giải pháp Starlink theo nhu cầu khác'); ?></h2></div>
         <ul class="service-resource-list">
             <?php foreach ($services as $service) : ?>
                 <li><a class="button button-outline" href="<?php echo esc_url(get_permalink($service)); ?>"><?php echo esc_html(get_the_title($service)); ?> <?php echo dvsl_icon('arrow'); ?></a></li>
